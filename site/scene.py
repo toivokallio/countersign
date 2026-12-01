@@ -33,7 +33,7 @@ sys.path.insert(0, str(ROOT))
 from countersign.icons import CSS as ICON_CSS, icon  # noqa: E402
 MP = Path(os.environ.get("MP_REPO", "/data/src/mp"))
 CACHE = SITE / "scene-cache.json"
-BLOB = "https://github.com/Zawaer/countersign/blob/main/"
+BLOB = "https://github.com/toivokallio/countersign/blob/main/"
 STORY = "2234"          # the change the first screen tells
 FINDING = "claude:C1"   # the finding "Show me where" pins
 HUNK = 3                # lines of context either side of the pinned line (<= 12 rows in all)

@@ -384,7 +384,7 @@ async def _prep_s12(r, s):
 async def s12(r, s):
     c = await cbox(r, ".slide.on .sl")
     content = [c[0], c[1], c[0] + c[2], c[1] + c[3]]
-    repo = await tbox(r, ".slide.on", "github.com/Zawaer/countersign")
+    repo = await tbox(r, ".slide.on", "github.com/toivokallio/countersign")
     cx = (content[0] + content[2]) / 2 + 30
     cy = (content[1] + content[3]) / 2 + 8
     r.cam(0.0, 1.0, 640, 360)

@@ -212,7 +212,7 @@ def render(p: dict, pack_sha: str, live: dict, stale: list[str], signoff: dict |
     if cfg.get("recorded"):
         lines += ["> **Recorded reviews; a live run calls the reviewers with the same prompt** "
                   "(`prompts/review-v1.md`). This demo replays the reviews, the adjudication and the build/test results "
-                  f"recorded for this change in Zawaer/countersign@`{pin[:12]}` (`reviews/{p['change']}/`, "
+                  f"recorded for this change in toivokallio/countersign@`{pin[:12]}` (`reviews/{p['change']}/`, "
                   f"`evidence/{p['change']}/facts.json`). Computed live on every run: the diff below, the match between "
                   "it and the recorded evidence, citation verification against this repo's git objects, the decision, "
                   "the pack and its hash, the ledger check and this status.", ""]

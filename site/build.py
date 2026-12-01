@@ -30,7 +30,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "site"
-REPO_URL = "https://github.com/Zawaer/countersign"
+REPO_URL = "https://github.com/toivokallio/countersign"
 BLOB = REPO_URL + "/blob/main/"
 UPSTREAM = "https://github.com/MessagePack-CSharp/MessagePack-CSharp"
 CHANGES = ["2234", "2283", "2129", "2297"]  # order shown on the pages (the story change first)

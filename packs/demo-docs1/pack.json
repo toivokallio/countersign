@@ -38,7 +38,7 @@
     },
     "requirements": {
       "path": "requirements/demo-docs1.yaml",
-      "sha256": "06482657441fad55bae5331b46fcbb30adfed3912c93c99ac1fca60aa0c21b34"
+      "sha256": "e65df7e37d306829b261f36dcf2f579528390dc654e4228bd1e68cbb28603def"
     },
     "reviews": {
       "claude": {
@@ -56,7 +56,7 @@
     }
   },
   "requirement_set": {
-    "source": "https://github.com/Zawaer/countersign-messagepack-demo/tree/ju26-demo-docs1",
+    "source": "https://github.com/toivokallio/countersign-messagepack-demo/tree/ju26-demo-docs1",
     "official": false
   },
   "tier": "notify",
@@ -788,9 +788,9 @@
     "statement": "I, Rene, have read what was checked and by whom, what was not checked and why, and the residual risk listed in this pack, and I own this decision."
   },
   "story": {
-    "headline": "Agent-written change for https://github.com/Zawaer/countersign-messagepack-demo/tree/ju26-demo-docs1: docs: fix broken README anchor for migration notes The table of contents linked to #migration-notes-from-v1x, but the section is headed \"Migration notes from prior versions\", so the link went nowhere. Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+    "headline": "Agent-written change for https://github.com/toivokallio/countersign-messagepack-demo/tree/ju26-demo-docs1: docs: fix broken README anchor for migration notes The table of contents linked to #migration-notes-from-v1x, but the section is headed \"Migration notes from prior versions\", so the link went nowhere. Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
     "what": "Changes 1 doc file (+1 -1) on ju26-demo-docs1 by Zawaer.",
-    "why": "Judged against 2 requirement clauses from https://github.com/Zawaer/countersign-messagepack-demo/tree/ju26-demo-docs1 (placeholder requirement set, not Tieto's official one).",
+    "why": "Judged against 2 requirement clauses from https://github.com/toivokallio/countersign-messagepack-demo/tree/ju26-demo-docs1 (placeholder requirement set, not Tieto's official one).",
     "touches": [
       {
         "area": "docs",
@@ -799,7 +799,7 @@
         "files": 1
       }
     ],
-    "issue": "https://github.com/Zawaer/countersign-messagepack-demo/tree/ju26-demo-docs1"
+    "issue": "https://github.com/toivokallio/countersign-messagepack-demo/tree/ju26-demo-docs1"
   },
   "card": {
     "tier": "notify",

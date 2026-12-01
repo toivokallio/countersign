@@ -12,7 +12,7 @@ Raw runs (evidence/scripts/run.sh with WORK=/data/work/up/<pr>, SDK 8.0.402, -m:
            detect the #1925 regression. global.json pins 8.0.300 (rollForward patch) at these commits; only 8.0.402 is
            installed, so global.json was set to 8.0.402 in the scratch worktrees only, and restored afterwards.
   up-1967  docs only: nothing built; README anchors checked by docs_anchors() below.
-  demo-docs1  agent-written docs-only fix in the demo repo (Zawaer/countersign-messagepack-demo, branch ju26-demo-docs1,
+  demo-docs1  agent-written docs-only fix in the demo repo (toivokallio/countersign-messagepack-demo, branch ju26-demo-docs1,
            base 32258fdb): same docs checks as up-1967, plus injection_scan (it is agent-written, so it gets a PR).
 Usage: python3 -I evidence/up-scripts/upfacts.py [up-2022 up-1934 up-1967]
 """
@@ -56,7 +56,7 @@ CHANGES = {
     # Agent-written (not upstream): the first change meant to clear through the demo repo's PR gate. No PR number upstream.
     'demo-docs1': dict(base='32258fdbee4bcd653c79f51b4376b5103c6f4d27', head='6e9b25c578509b1b38d60d5c99f851ac4897e780',
                        kind='docs only', agent=True, branch='ju26-demo-docs1',
-                       repo='https://github.com/Zawaer/countersign-messagepack-demo'),
+                       repo='https://github.com/toivokallio/countersign-messagepack-demo'),
 }
 
 

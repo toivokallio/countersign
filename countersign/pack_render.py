@@ -956,7 +956,7 @@ def _html_supply(p: dict) -> str:
 # Visible with every row closed: a status icon, a short name, a one-line verdict and the cited file:line. A row opens
 # to a few short lines; long texts are cut to their first sentence with a link to the source file in the repo.
 
-BLOB = "https://github.com/Zawaer/countersign/blob/main/"  # same as site/build.py's src()
+BLOB = "https://github.com/toivokallio/countersign/blob/main/"  # same as site/build.py's src()
 TONE = {"proven": "ok", "held before": "warn", "refused": "warn", "not met": "bad"}
 SEV_TONE = {"blocker": "bad", "major": "bad", "minor": "warn", "info": "mut"}
 

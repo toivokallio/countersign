@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Capture what a reviewer sees on the demo PRs, for site/prs.html.
 
-The demo repo (Zawaer/countersign-messagepack-demo) is private until Sunday, so the site build (CI, no token) cannot
+The demo repo (toivokallio/countersign-messagepack-demo) is private until Sunday, so the site build (CI, no token) cannot
 read it. Run this once with a logged-in `gh`; it writes site/data/pr-capture.json, which site/build.py renders.
 
 Only public-by-design data is kept: PR metadata, the sticky Countersign comment (Markdown), the commit statuses and
@@ -19,7 +19,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-REPO = "Zawaer/countersign-messagepack-demo"
+REPO = "toivokallio/countersign-messagepack-demo"
 OUT = Path(__file__).resolve().parent.parent / "site" / "data" / "pr-capture.json"
 STICKY = "<!-- countersign:sticky -->"
 

@@ -7,10 +7,10 @@ named in the signed mandate assigned:
 
 | PR | Change | Tier | `countersign/tier` | Owner |
 |---|---|---|---|---|
-| [#1](https://github.com/toivokallio/countersign-messagepack-demo/pull/1) | 2283, 4 files | ask | pending: awaiting countersignature by Toivo | Toivo (Zawaer) |
-| [#2](https://github.com/toivokallio/countersign-messagepack-demo/pull/2) | 2234, 4 files | ask | failure: changes requested by Toivo (signed, ledger #3); merge blocked | Toivo (Zawaer) |
-| [#3](https://github.com/toivokallio/countersign-messagepack-demo/pull/3) | 2129, 28 files | block | failure: risk score (failing checks, critical area, size) | Toivo (Zawaer) |
-| [#4](https://github.com/toivokallio/countersign-messagepack-demo/pull/4) | 2297, 237 files | block | failure: split-large-change | Toivo (Zawaer) |
+| [#1](https://github.com/toivokallio/countersign-messagepack-demo/pull/1) | 2283, 4 files | ask | pending: awaiting countersignature by Toivo | Toivo (toivokallio) |
+| [#2](https://github.com/toivokallio/countersign-messagepack-demo/pull/2) | 2234, 4 files | ask | failure: changes requested by Toivo (signed, ledger #3); merge blocked | Toivo (toivokallio) |
+| [#3](https://github.com/toivokallio/countersign-messagepack-demo/pull/3) | 2129, 28 files | block | failure: risk score (failing checks, critical area, size) | Toivo (toivokallio) |
+| [#4](https://github.com/toivokallio/countersign-messagepack-demo/pull/4) | 2297, 237 files | block | failure: split-large-change | Toivo (toivokallio) |
 | [#11](https://github.com/toivokallio/countersign-messagepack-demo/pull/11) | demo-docs1, 1 file (merged) | notify | success: AI-cleared: notify under mandate v6 | Rene (notified) |
 
 ## The flow
@@ -45,7 +45,7 @@ It fetches the PR and the ledger tip, rebuilds the pack (packs are deterministic
 shows the sign-off card, signs the entry and posts it as a comment. The `Countersign command` workflow records it only if
 all of these hold, and otherwise replies with the reasons and changes nothing:
 
-- the commenter is the GitHub login that `.countersign/config.yaml` maps to the pack's owner (Toivo = Zawaer);
+- the commenter is the GitHub login that `.countersign/config.yaml` maps to the pack's owner (Toivo = toivokallio);
 - the signature verifies against `keys/<owner>.pub` from `main` (a PR cannot swap the key: the workflows run as
   `pull_request_target` / `issue_comment`, so the workflow, mandate, keys and login map always come from `main`, and
   PR code is never executed, only read as git objects);
@@ -64,7 +64,7 @@ The check then also confirms that the key on file is one GitHub lists for that l
 
 ### Merge gate
 
-`main` is protected: the required status is `countersign/tier`, required **only from the "Countersign Gate (Zawaer)" GitHub App** (app id 5756435). The workflows mint an App
+`main` is protected: the required status is `countersign/tier`, required **only from the "Countersign Gate (toivokallio)" GitHub App** (app id 5756435). The workflows mint an App
 token from a private key kept in the `countersign-gate` environment, whose deployment-branch policy admits only
 `main`; the workflows' own `GITHUB_TOKEN` has no `statuses` permission. A workflow file added on an agent's branch can
 still post a status called `countersign/tier`, but branch protection ignores it, because it doesn't come from the App.
