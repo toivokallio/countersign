@@ -1,6 +1,6 @@
 # The PR flow, as installed on the demo repo
 
-These are the exact files that run Countersign on [Zawaer/countersign-messagepack-demo](https://github.com/Zawaer/countersign-messagepack-demo), a copy of the challenge's MessagePack repo where the agent-written changes are real pull requests. Copy them into a repo to install the gate:
+These are the exact files that run Countersign on [toivokallio/countersign-messagepack-demo](https://github.com/toivokallio/countersign-messagepack-demo), a copy of the challenge's MessagePack repo where the agent-written changes are real pull requests. Copy them into a repo to install the gate:
 
 - `workflows/countersign.yml` → `.github/workflows/`: on every PR it runs the pipeline (facts, verified reviews, the decision under the signed mandate), posts the sticky evidence comment, and sets the required `countersign/tier` status through the Countersign Gate GitHub App.
 - `workflows/countersign-command.yml` → `.github/workflows/`: records an owner's signed decision (`sign-pr`) on the `countersign-ledger` branch and updates the status.

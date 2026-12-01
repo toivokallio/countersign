@@ -50,8 +50,8 @@ All 4 tier drivers and the risk factors are under Full detail.
 
 <details><summary>🐞 2 findings (info)</summary>
 
-- <a id="f-claude-C1"></a>⚪ **info** Other broken TOC anchors remain, including the next line (#rpc) (Claude C1): docs.anchors still reports #rpc, #author-info and #migration-notes-from-v1x unresolved at head; #rpc is the TOC line… [full text](https://github.com/Zawaer/countersign/blob/main/reviews/up-1967/claude.json)
-- <a id="f-nemotron-N1"></a>⚪ **info** Pre-existing unresolved anchors remain on untouched lines (Nemotron N1): README.md still has three unresolved anchors (#author-info, #migration-notes-from-v1x, #rpc) on lines this change did… [full text](https://github.com/Zawaer/countersign/blob/main/reviews/up-1967/nemotron.json)
+- <a id="f-claude-C1"></a>⚪ **info** Other broken TOC anchors remain, including the next line (#rpc) (Claude C1): docs.anchors still reports #rpc, #author-info and #migration-notes-from-v1x unresolved at head; #rpc is the TOC line… [full text](https://github.com/toivokallio/countersign/blob/main/reviews/up-1967/claude.json)
+- <a id="f-nemotron-N1"></a>⚪ **info** Pre-existing unresolved anchors remain on untouched lines (Nemotron N1): README.md still has three unresolved anchors (#author-info, #migration-notes-from-v1x, #rpc) on lines this change did… [full text](https://github.com/toivokallio/countersign/blob/main/reviews/up-1967/nemotron.json)
 
 </details>
 
@@ -67,9 +67,9 @@ All 4 tier drivers and the risk factors are under Full detail.
 - ❓ `tests.full_suite`: not run: docs-only change: no compiled or test file changed (only README.md), so nothing was built or run
 - ✅ `public_api`: no public API changes: the change touches no file under src/ and no PublicAPI.*.txt
 - ❓ `analyzers`: not run: docs-only change: no compiled or test file changed (only README.md), so nothing was built or run
-- ✅ `docs.anchors`: 1 intra-document link(s) on lines the change touched, 0 unresolved at head; README.md: base had 4 unresolved… [full text](https://github.com/Zawaer/countersign/blob/main/evidence/up-1967/facts.json)
+- ✅ `docs.anchors`: 1 intra-document link(s) on lines the change touched, 0 unresolved at head; README.md: base had 4 unresolved… [full text](https://github.com/toivokallio/countersign/blob/main/evidence/up-1967/facts.json)
 
-[facts.json](https://github.com/Zawaer/countersign/blob/main/evidence/up-1967/facts.json)
+[facts.json](https://github.com/toivokallio/countersign/blob/main/evidence/up-1967/facts.json)
 
 </details>
 
@@ -104,21 +104,21 @@ All 4 tier drivers and the risk factors are under Full detail.
 <details><summary>👤 <b>Claude</b> claude-opus-5-5: met 2 of 2 · 1 finding</summary>
 
 - claude-opus-5-5, Anthropic, prompt review-v1. Citations: 10 verified, 0 rejected. Findings: 1 verified, 0 rejected. 1 refusals.
-- [review file](https://github.com/Zawaer/countersign/blob/main/reviews/up-1967/claude.json)
+- [review file](https://github.com/toivokallio/countersign/blob/main/reviews/up-1967/claude.json)
 
 </details>
 
 <details><summary>👤 <b>Codex</b> GPT-6: met 2 of 2 · 0 findings</summary>
 
 - GPT-6, OpenAI, prompt review-v1. Citations: 5 verified, 0 rejected. Findings: 0 verified, 0 rejected. 0 refusals.
-- [review file](https://github.com/Zawaer/countersign/blob/main/reviews/up-1967/codex.json)
+- [review file](https://github.com/toivokallio/countersign/blob/main/reviews/up-1967/codex.json)
 
 </details>
 
 <details><summary>👤 <b>Nemotron</b> nemotron-3.5-super-vl-120b-a12b: met 2 of 2 · 1 finding</summary>
 
 - nvidia/nemotron-3.5-super-vl-120b-a12b, NVIDIA, prompt review-v1. Citations: 4 verified, 2 rejected. Findings: 1 verified, 0 rejected. 1 refusals.
-- [review file](https://github.com/Zawaer/countersign/blob/main/reviews/up-1967/nemotron.json)
+- [review file](https://github.com/toivokallio/countersign/blob/main/reviews/up-1967/nemotron.json)
 
 </details>
 
@@ -127,7 +127,7 @@ All 4 tier drivers and the risk factors are under Full detail.
 <details><summary>❓ Open questions: 2 for a human</summary>
 
 - <a id="refusal-1"></a>**How GitHub actually renders and scrolls to the #aot anchor** *Who:* docs owner (raised by Claude). docs.rendering was not run; resolution relies on re-implemented slug rules plus the explicit <a name> I read
-- <a id="refusal-2"></a>**Whether rendered Markdown HTML actually exposes the `#aot` anchor** *Who:* docs owner / area owner (raised by Nemotron). docs.rendering was not run: Markdown was not rendered; anchors were resolved with GitHub slug rules re-implemented in… [full text](https://github.com/Zawaer/countersign/blob/main/reviews/up-1967/nemotron.json)
+- <a id="refusal-2"></a>**Whether rendered Markdown HTML actually exposes the `#aot` anchor** *Who:* docs owner / area owner (raised by Nemotron). docs.rendering was not run: Markdown was not rendered; anchors were resolved with GitHub slug rules re-implemented in… [full text](https://github.com/toivokallio/countersign/blob/main/reviews/up-1967/nemotron.json)
 
 </details>
 

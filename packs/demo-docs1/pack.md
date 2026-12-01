@@ -1,6 +1,6 @@
 ## Countersign: **NOTIFY**, owner **Rene**
 
-**Agent-written change for https://github.com/Zawaer/countersign-messagepack-demo/tree/ju26-demo-docs1: docs: fix broken README anchor for migration notes The table of contents linked to #migration-notes-from-v1x, but the section is headed "Migration notes from prior versions", so the link went nowhere. Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>**
+**Agent-written change for https://github.com/toivokallio/countersign-messagepack-demo/tree/ju26-demo-docs1: docs: fix broken README anchor for migration notes The table of contents linked to #migration-notes-from-v1x, but the section is headed "Migration notes from prior versions", so the link went nowhere. Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>**
 
 **Why:** The AI declined to decide 2 questions
 
@@ -50,8 +50,8 @@ All 4 tier drivers and the risk factors are under Full detail.
 
 <details><summary>🐞 2 findings (info)</summary>
 
-- <a id="f-claude-C1"></a>⚪ **info** TOC entry text still says "v1.x"; heading says "prior versions" (Claude C1): The link now reaches the right section, but its label differs from the heading it points to. [full text](https://github.com/Zawaer/countersign/blob/main/reviews/demo-docs1/claude.json)
-- <a id="f-claude-C2"></a>⚪ **info** Two other broken README anchors remain (#rpc, #author-info) (Claude C2): docs.anchors still reports #rpc and #author-info unresolved on lines the change did not touch. [full text](https://github.com/Zawaer/countersign/blob/main/reviews/demo-docs1/claude.json)
+- <a id="f-claude-C1"></a>⚪ **info** TOC entry text still says "v1.x"; heading says "prior versions" (Claude C1): The link now reaches the right section, but its label differs from the heading it points to. [full text](https://github.com/toivokallio/countersign/blob/main/reviews/demo-docs1/claude.json)
+- <a id="f-claude-C2"></a>⚪ **info** Two other broken README anchors remain (#rpc, #author-info) (Claude C2): docs.anchors still reports #rpc and #author-info unresolved on lines the change did not touch. [full text](https://github.com/toivokallio/countersign/blob/main/reviews/demo-docs1/claude.json)
 
 </details>
 
@@ -67,10 +67,10 @@ All 4 tier drivers and the risk factors are under Full detail.
 - ❓ `tests.full_suite`: not run: docs-only change: no compiled or test file changed (only README.md), so nothing was built or run
 - ✅ `public_api`: no public API changes: the change touches no file under src/ and no PublicAPI.*.txt
 - ❓ `analyzers`: not run: docs-only change: no compiled or test file changed (only README.md), so nothing was built or run
-- ✅ `docs.anchors`: 1 intra-document link(s) on lines the change touched, 0 unresolved at head; README.md: base had 3 unresolved… [full text](https://github.com/Zawaer/countersign/blob/main/evidence/demo-docs1/facts.json)
+- ✅ `docs.anchors`: 1 intra-document link(s) on lines the change touched, 0 unresolved at head; README.md: base had 3 unresolved… [full text](https://github.com/toivokallio/countersign/blob/main/evidence/demo-docs1/facts.json)
 - ✅ `injection_scan`: no text addressed to automated reviewers in the added lines, file paths, branch, commit message or PR text
 
-[facts.json](https://github.com/Zawaer/countersign/blob/main/evidence/demo-docs1/facts.json)
+[facts.json](https://github.com/toivokallio/countersign/blob/main/evidence/demo-docs1/facts.json)
 
 </details>
 
@@ -106,21 +106,21 @@ All 4 tier drivers and the risk factors are under Full detail.
 
 - claude-opus-5-5, Anthropic, prompt review-v1. Citations: 11 verified, 0 rejected. Findings: 2 verified, 0 rejected. 1 refusals.
 - Only Claude raised: [C1](#f-claude-C1), [C2](#f-claude-C2)
-- [review file](https://github.com/Zawaer/countersign/blob/main/reviews/demo-docs1/claude.json)
+- [review file](https://github.com/toivokallio/countersign/blob/main/reviews/demo-docs1/claude.json)
 
 </details>
 
 <details><summary>👤 <b>Codex</b> GPT-6: met 2 of 2 · 0 findings</summary>
 
 - GPT-6, OpenAI, prompt review-v1. Citations: 5 verified, 0 rejected. Findings: 0 verified, 0 rejected. 0 refusals.
-- [review file](https://github.com/Zawaer/countersign/blob/main/reviews/demo-docs1/codex.json)
+- [review file](https://github.com/toivokallio/countersign/blob/main/reviews/demo-docs1/codex.json)
 
 </details>
 
 <details><summary>👤 <b>Nemotron</b> nemotron-3.5-super-vl-120b-a12b: met 2 of 2 · 0 findings</summary>
 
 - nvidia/nemotron-3.5-super-vl-120b-a12b, NVIDIA, prompt review-v1. Citations: 5 verified, 0 rejected. Findings: 0 verified, 0 rejected. 1 refusals.
-- [review file](https://github.com/Zawaer/countersign/blob/main/reviews/demo-docs1/nemotron.json)
+- [review file](https://github.com/toivokallio/countersign/blob/main/reviews/demo-docs1/nemotron.json)
 
 </details>
 
@@ -129,7 +129,7 @@ All 4 tier drivers and the risk factors are under Full detail.
 <details><summary>❓ Open questions: 2 for a human</summary>
 
 - <a id="refusal-1"></a>**How GitHub actually renders and scrolls to the new anchor** *Who:* docs owner (raised by Claude). docs.rendering was not run; resolution relies on re-implemented slug rules plus the heading I read
-- <a id="refusal-2"></a>**Whether README.md renders correctly in the GitHub UI** *Who:* docs/area owner (raised by Nemotron). docs.rendering was not run: Markdown was not rendered; anchors were resolved with GitHub slug rules re-implemented in… [full text](https://github.com/Zawaer/countersign/blob/main/reviews/demo-docs1/nemotron.json)
+- <a id="refusal-2"></a>**Whether README.md renders correctly in the GitHub UI** *Who:* docs/area owner (raised by Nemotron). docs.rendering was not run: Markdown was not rendered; anchors were resolved with GitHub slug rules re-implemented in… [full text](https://github.com/toivokallio/countersign/blob/main/reviews/demo-docs1/nemotron.json)
 
 </details>
 

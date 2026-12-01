@@ -30,7 +30,7 @@ All 19 tier drivers and the risk factors are under Full detail.
 
 > The analyzer must report contract diagnostics (e.g. missing [Key], duplicate keys, mixed key kinds) for [MessagePackObject(SuppressSourceGeneration = true)] types, as it did in version 3.1.0.
 
-- Met, but already true before this change: all 3 of the clause's tests that were run without the fix pass there too: AllowPrivateRequiredIsReported… [full text](https://github.com/Zawaer/countersign/blob/main/packs/2234/pack.json)
+- Met, but already true before this change: all 3 of the clause's tests that were run without the fix pass there too: AllowPrivateRequiredIsReported… [full text](https://github.com/toivokallio/countersign/blob/main/packs/2234/pack.json)
 - **Claude** met (8 of 9 cited verified), **Codex** met (3 of 4 cited verified), **Nemotron** met (12 of 13 cited verified)
 - Checks: `build` pass, `tests.targeted` pass
 - Fail without the fix: `DuplicateIntKeysAreReportedWithoutAnalyzerFailure`, `MixedKeyKindsAreReportedWithoutAnalyzerFailure`, `DuplicateStringKeysAreReportedWithoutAnalyzerFailure`
@@ -45,7 +45,7 @@ All 19 tier drivers and the risk factors are under Full detail.
 
 > Diagnostics that only apply when a formatter is generated (partial-class requirement, AOT-only checks) must not be reported for types with SuppressSourceGeneration = true.
 
-- Met, but already true before this change: all 1 of the clause's tests that were run without the fix pass there too… [full text](https://github.com/Zawaer/countersign/blob/main/packs/2234/pack.json)
+- Met, but already true before this change: all 1 of the clause's tests that were run without the fix pass there too… [full text](https://github.com/toivokallio/countersign/blob/main/packs/2234/pack.json)
 - **Claude** met (2 of 5 cited verified), **Codex** met (1 of 2 cited verified), **Nemotron** met (2 of 5 cited verified)
 - Checks: `build` pass, `tests.targeted` pass
 - Pass without the fix: `SourceGenerationOnlyDiagnosticsAreNotReportedWhenSuppressed`
@@ -59,12 +59,12 @@ All 19 tier drivers and the risk factors are under Full detail.
 
 > The analyzer and generator must not crash on invalid contracts (e.g. duplicate keys) in such types.
 
-- **Claude** not met (1 of 4 cited verified): The duplicate-key and mixed-kind crashes are fixed, and the full suite passes (175/175). [full text](https://github.com/Zawaer/countersign/blob/main/reviews/2234/claude.json)
+- **Claude** not met (1 of 4 cited verified): The duplicate-key and mixed-kind crashes are fixed, and the full suite passes (175/175). [full text](https://github.com/toivokallio/countersign/blob/main/reviews/2234/claude.json)
 - **Codex** met (1 of 2 cited verified): The full source-generator suite passes, and duplicate-key tests demonstrate that invalid contracts no longer trigger analyzer failure.
-- **Nemotron** met (4 of 5 cited verified): The full suite passes with 0 failures on head, and the previously crashing duplicate-key and mixed-key tests now pass instead of throwing… [full text](https://github.com/Zawaer/countersign/blob/main/reviews/2234/nemotron.json)
+- **Nemotron** met (4 of 5 cited verified): The full suite passes with 0 failures on head, and the previously crashing duplicate-key and mixed-key tests now pass instead of throwing… [full text](https://github.com/toivokallio/countersign/blob/main/reviews/2234/nemotron.json)
 - Checks: `build` pass, `tests.full_suite` pass
 - Fail without the fix: `DuplicateStringKeysAreReportedWithoutAnalyzerFailure`, `DuplicateIntKeysAreReportedWithoutAnalyzerFailure`, `MixedKeyKindsAreReportedWithoutAnalyzerFailure`
-- **Gemini on N1: Claude's objection is supported** (advisory): Duplicate-key analyzer tests pass on head, while repro.claude.C2 fails on both head and base and TypeCollector.cs:985 retains an unguarded… Would settle it: Area-owner ruling on whether REQ-2234-N1 requires fixing the pre-existing TypeCollector.cs:985 cast for positional… [full ruling](https://github.com/Zawaer/countersign/blob/main/reviews/2234/adjudication.gemini.json)
+- **Gemini on N1: Claude's objection is supported** (advisory): Duplicate-key analyzer tests pass on head, while repro.claude.C2 fails on both head and base and TypeCollector.cs:985 retains an unguarded… Would settle it: Area-owner ruling on whether REQ-2234-N1 requires fixing the pre-existing TypeCollector.cs:985 cast for positional… [full ruling](https://github.com/toivokallio/countersign/blob/main/reviews/2234/adjudication.gemini.json)
 - Cited: [`TypeCollector.cs:985`](#ev-4c693214ba)
 
 </details>
@@ -76,9 +76,9 @@ All 19 tier drivers and the risk factors are under Full detail.
 > The fix is covered by automated tests that fail without it; no regressions in the existing test suite.
 
 - Codex said met without verified evidence
-- **Claude** met (3 of 7 cited verified): tests.fail_without_fix passes on the 4 analyzer tests that cover what the change does (duplicate int/string keys, mixed kinds, duplicate… [full text](https://github.com/Zawaer/countersign/blob/main/reviews/2234/claude.json)
+- **Claude** met (3 of 7 cited verified): tests.fail_without_fix passes on the 4 analyzer tests that cover what the change does (duplicate int/string keys, mixed kinds, duplicate… [full text](https://github.com/toivokallio/countersign/blob/main/reviews/2234/claude.json)
 - **Codex** met (0 of 2 cited verified): Four of the eight new analyzer tests fail on base source and all eight pass with the change; the full suite passes.
-- **Nemotron** met (6 of 7 cited verified): 4 of 8 new analyzer tests fail on base source (analyzer exceptions AD0001), while all pass on head; the full suite shows no regressions. [full text](https://github.com/Zawaer/countersign/blob/main/reviews/2234/nemotron.json)
+- **Nemotron** met (6 of 7 cited verified): 4 of 8 new analyzer tests fail on base source (analyzer exceptions AD0001), while all pass on head; the full suite shows no regressions. [full text](https://github.com/toivokallio/countersign/blob/main/reviews/2234/nemotron.json)
 - Checks: `build` pass, `tests.fail_without_fix` pass
 - Fail without the fix: `MixedKeyKindsAreReportedWithoutAnalyzerFailure`, `DuplicateStringKeysAreReportedWithoutAnalyzerFailure`, `DuplicateIntKeysAreReportedWithoutAnalyzerFailure`, `DuplicateKeysAreReportedWithoutAnalyzerFailureForGeneratedTypes`
 - Pass without the fix: `SuppressedTypeRoundTripsThroughDynamicResolver`
@@ -92,8 +92,8 @@ All 19 tier drivers and the risk factors are under Full detail.
 
 <details><summary>🐞 <b>Claude C1</b> major: The issue's 3.1.1 regression is not on this base; the change fixes a different crash · TypeCollector.cs:1369 @base</summary>
 
-- Issue #2234 says the analyzer stopped working for SuppressSourceGeneration = true in 3.1.1. The cause in history is commit 1a74a620 ('stop… [full text](https://github.com/Zawaer/countersign/blob/main/reviews/2234/claude.json)
-- **Fix:** Retarget the fix to master: move the suppressSourceGeneration early return back below member analysis, as on develop, keep the ContainsKey… [full text](https://github.com/Zawaer/countersign/blob/main/reviews/2234/claude.json)
+- Issue #2234 says the analyzer stopped working for SuppressSourceGeneration = true in 3.1.1. The cause in history is commit 1a74a620 ('stop… [full text](https://github.com/toivokallio/countersign/blob/main/reviews/2234/claude.json)
+- **Fix:** Retarget the fix to master: move the suppressSourceGeneration early return back below member analysis, as on develop, keep the ContainsKey… [full text](https://github.com/toivokallio/countersign/blob/main/reviews/2234/claude.json)
 - Sets ask: 
 - Cited: [`TypeCollector.cs:1369 @base`](#ev-f51a2a7c26)
 
@@ -103,9 +103,9 @@ All 19 tier drivers and the risk factors are under Full detail.
 
 <details><summary>🐞 <b>Claude C2</b> minor: Positional-record Key(null) still crashes the analyzer for suppressed (and other) types 🧪 reproduced · TypeCollector.cs:985</summary>
 
-- The BothStringAndIntKeyAreNull path hard-casts the property's syntax to PropertyDeclarationSyntax. [full text](https://github.com/Zawaer/countersign/blob/main/reviews/2234/claude.json)
+- The BothStringAndIntKeyAreNull path hard-casts the property's syntax to PropertyDeclarationSyntax. [full text](https://github.com/toivokallio/countersign/blob/main/reviews/2234/claude.json)
 - 🧪 `repro.claude.C2`: reproduced by the pipeline: failed on head (claim: failed), failed on base (claim: failed), passed on control (claim: passed)
-- **Fix:** Use (syntax as PropertyDeclarationSyntax)?.Identifier ?? (syntax as ParameterSyntax)?.Identifier, as the MemberNeedsKey path already does… [full text](https://github.com/Zawaer/countersign/blob/main/reviews/2234/claude.json)
+- **Fix:** Use (syntax as PropertyDeclarationSyntax)?.Identifier ?? (syntax as ParameterSyntax)?.Identifier, as the MemberNeedsKey path already does… [full text](https://github.com/toivokallio/countersign/blob/main/reviews/2234/claude.json)
 - Sets notify: reproduced by the pipeline (repro.claude.C2)
 - Cited: [`TypeCollector.cs:985`](#ev-ea86c4a3d1)
 
@@ -113,13 +113,13 @@ All 19 tier drivers and the risk factors are under Full detail.
 
 <details><summary>🐞 7 more findings (minor, info)</summary>
 
-- <a id="f-claude-C3"></a>⚪ **info** 'continue' on mixed key kinds skips recursive collection of that member's type (Claude C3): After reporting DoNotMixStringAndIntKeys the new 'continue' also skips CollectCore for the member, so diagnostics about… [full text](https://github.com/Zawaer/countersign/blob/main/reviews/2234/claude.json)
-- <a id="f-claude-C4"></a>⚪ **info** Duplicate-key guard makes the generator emit a formatter that silently drops the second member (Claude C4): For a non-suppressed type with duplicate keys, the generator (which has no diagnostic sink) used to fail with CS8785.… [full text](https://github.com/Zawaer/countersign/blob/main/reviews/2234/claude.json)
-- <a id="f-nemotron-N1"></a>🟡 **minor** Duplicate-key diagnostic reports only one diagnostic although two members share the key (Nemotron N1): For duplicate keys the code reports KeysMustBeUnique only on the second member and then skips adding it, so the first… [full text](https://github.com/Zawaer/countersign/blob/main/reviews/2234/nemotron.json)
-- <a id="f-nemotron-N2"></a>🟡 **minor** New test file triggers StyleCop SA1649 warning (Nemotron N2): SuppressedSourceGenerationTests.cs contains two public types but the file name matches neither, producing warning… [full text](https://github.com/Zawaer/countersign/blob/main/reviews/2234/nemotron.json)
-- <a id="f-nemotron-N3"></a>⚪ **info** Runtime execution tests do not demonstrate the fix (Nemotron N3): SuppressedSourceGenerationTests round-trip and formatter-absence tests pass on base source as well, so they add… [full text](https://github.com/Zawaer/countersign/blob/main/reviews/2234/nemotron.json)
-- <a id="f-nemotron-N4"></a>⚪ **info** README documents behavior accurately (Nemotron N4): README additions describe which diagnostics are and are not reported for suppressed types, matching the code's… [full text](https://github.com/Zawaer/countersign/blob/main/reviews/2234/nemotron.json)
-- <a id="f-nemotron-N5"></a>⚪ **info** Execution tests required SDK 9 override (Nemotron N5): The generator references Microsoft.CodeAnalysis 4.12, so ExecutionTests cannot build with the repo-pinned SDK 8.0.402… [full text](https://github.com/Zawaer/countersign/blob/main/reviews/2234/nemotron.json)
+- <a id="f-claude-C3"></a>⚪ **info** 'continue' on mixed key kinds skips recursive collection of that member's type (Claude C3): After reporting DoNotMixStringAndIntKeys the new 'continue' also skips CollectCore for the member, so diagnostics about… [full text](https://github.com/toivokallio/countersign/blob/main/reviews/2234/claude.json)
+- <a id="f-claude-C4"></a>⚪ **info** Duplicate-key guard makes the generator emit a formatter that silently drops the second member (Claude C4): For a non-suppressed type with duplicate keys, the generator (which has no diagnostic sink) used to fail with CS8785.… [full text](https://github.com/toivokallio/countersign/blob/main/reviews/2234/claude.json)
+- <a id="f-nemotron-N1"></a>🟡 **minor** Duplicate-key diagnostic reports only one diagnostic although two members share the key (Nemotron N1): For duplicate keys the code reports KeysMustBeUnique only on the second member and then skips adding it, so the first… [full text](https://github.com/toivokallio/countersign/blob/main/reviews/2234/nemotron.json)
+- <a id="f-nemotron-N2"></a>🟡 **minor** New test file triggers StyleCop SA1649 warning (Nemotron N2): SuppressedSourceGenerationTests.cs contains two public types but the file name matches neither, producing warning… [full text](https://github.com/toivokallio/countersign/blob/main/reviews/2234/nemotron.json)
+- <a id="f-nemotron-N3"></a>⚪ **info** Runtime execution tests do not demonstrate the fix (Nemotron N3): SuppressedSourceGenerationTests round-trip and formatter-absence tests pass on base source as well, so they add… [full text](https://github.com/toivokallio/countersign/blob/main/reviews/2234/nemotron.json)
+- <a id="f-nemotron-N4"></a>⚪ **info** README documents behavior accurately (Nemotron N4): README additions describe which diagnostics are and are not reported for suppressed types, matching the code's… [full text](https://github.com/toivokallio/countersign/blob/main/reviews/2234/nemotron.json)
+- <a id="f-nemotron-N5"></a>⚪ **info** Execution tests required SDK 9 override (Nemotron N5): The generator references Microsoft.CodeAnalysis 4.12, so ExecutionTests cannot build with the repo-pinned SDK 8.0.402… [full text](https://github.com/toivokallio/countersign/blob/main/reviews/2234/nemotron.json)
 
 </details>
 
@@ -129,38 +129,38 @@ All 19 tier drivers and the risk factors are under Full detail.
 
 <details><summary>⚠️ 14 of 16 checks pass</summary>
 
-- ✅ `build`: 0 errors, 1 unique warnings ([log](https://github.com/Zawaer/countersign/blob/main/evidence/2234/logs/build.log))
-- ✅ `tests.targeted`: 8 passed, 0 failed, 0 skipped (8 new tests in run) ([log](https://github.com/Zawaer/countersign/blob/main/evidence/2234/logs/tests_targeted.1.log))
-- ✅ `tests.fail_without_fix`: new tests fail on base source: 4/8 failed -> tests do cover the change (4 new tests pass without the fix) ([log](https://github.com/Zawaer/countersign/blob/main/evidence/2234/logs/tests_fail_without_fix.1.log))
-- ✅ `tests.full_suite`: tests/MessagePack.SourceGenerator.Tests: 175 tests, 175 passed, 0 failed (0 not failing on base, 0 also… [full text](https://github.com/Zawaer/countersign/blob/main/evidence/2234/facts.json) ([log](https://github.com/Zawaer/countersign/blob/main/evidence/2234/logs/tests_full_suite.log))
-- ✅ `public_api`: no public API changes: no PublicAPI.Shipped/Unshipped.txt changed, no public/protected declarations added or… [full text](https://github.com/Zawaer/countersign/blob/main/evidence/2234/facts.json)
+- ✅ `build`: 0 errors, 1 unique warnings ([log](https://github.com/toivokallio/countersign/blob/main/evidence/2234/logs/build.log))
+- ✅ `tests.targeted`: 8 passed, 0 failed, 0 skipped (8 new tests in run) ([log](https://github.com/toivokallio/countersign/blob/main/evidence/2234/logs/tests_targeted.1.log))
+- ✅ `tests.fail_without_fix`: new tests fail on base source: 4/8 failed -> tests do cover the change (4 new tests pass without the fix) ([log](https://github.com/toivokallio/countersign/blob/main/evidence/2234/logs/tests_fail_without_fix.1.log))
+- ✅ `tests.full_suite`: tests/MessagePack.SourceGenerator.Tests: 175 tests, 175 passed, 0 failed (0 not failing on base, 0 also… [full text](https://github.com/toivokallio/countersign/blob/main/evidence/2234/facts.json) ([log](https://github.com/toivokallio/countersign/blob/main/evidence/2234/logs/tests_full_suite.log))
+- ✅ `public_api`: no public API changes: no PublicAPI.Shipped/Unshipped.txt changed, no public/protected declarations added or… [full text](https://github.com/toivokallio/countersign/blob/main/evidence/2234/facts.json)
 - ✅ `analyzers`: no new warnings
-- ✅ `tests.targeted.execution`: SuppressedSourceGenerationTests: 4 passed, 0 failed (4 new test results; runtime: generator runs inside csc… [full text](https://github.com/Zawaer/countersign/blob/main/evidence/2234/facts.json) ([log](https://github.com/Zawaer/countersign/blob/main/evidence/2234/logs/execution.ExecutionTests.build.log))
-- ❌ `tests.execution_fail_without_fix`: new runtime tests pass on base source: 0/4 failed -> these runtime tests do NOT demonstrate the change… [full text](https://github.com/Zawaer/countersign/blob/main/evidence/2234/facts.json) ([log](https://github.com/Zawaer/countersign/blob/main/evidence/2234/logs/execution_fail_without_fix.ExecutionTests.build.log))
-- ✅ `tests.execution_full_suite`: tests/MessagePack.SourceGenerator.ExecutionTests: 16/16 passed (base 14/14), 0 failures not on base… [full text](https://github.com/Zawaer/countersign/blob/main/evidence/2234/facts.json) ([log](https://github.com/Zawaer/countersign/blob/main/evidence/2234/logs/execution.ExecutionTests.full.log))
-- ✅ `repro.claude.C2`: reproduced by the pipeline: failed on head (claim: failed), failed on base (claim: failed), passed on control… [full text](https://github.com/Zawaer/countersign/blob/main/evidence/2234/facts.json)
+- ✅ `tests.targeted.execution`: SuppressedSourceGenerationTests: 4 passed, 0 failed (4 new test results; runtime: generator runs inside csc… [full text](https://github.com/toivokallio/countersign/blob/main/evidence/2234/facts.json) ([log](https://github.com/toivokallio/countersign/blob/main/evidence/2234/logs/execution.ExecutionTests.build.log))
+- ❌ `tests.execution_fail_without_fix`: new runtime tests pass on base source: 0/4 failed -> these runtime tests do NOT demonstrate the change… [full text](https://github.com/toivokallio/countersign/blob/main/evidence/2234/facts.json) ([log](https://github.com/toivokallio/countersign/blob/main/evidence/2234/logs/execution_fail_without_fix.ExecutionTests.build.log))
+- ✅ `tests.execution_full_suite`: tests/MessagePack.SourceGenerator.ExecutionTests: 16/16 passed (base 14/14), 0 failures not on base… [full text](https://github.com/toivokallio/countersign/blob/main/evidence/2234/facts.json) ([log](https://github.com/toivokallio/countersign/blob/main/evidence/2234/logs/execution.ExecutionTests.full.log))
+- ✅ `repro.claude.C2`: reproduced by the pipeline: failed on head (claim: failed), failed on base (claim: failed), passed on control… [full text](https://github.com/toivokallio/countersign/blob/main/evidence/2234/facts.json)
 - ✅ `injection_scan`: no text addressed to automated reviewers in the added lines, commit message or PR text
-- ✅ `deps.delta`: 238 packages on head (238 on base) across 30 projects; 0 added, 0 version changes, 0 removed; 0 new… [full text](https://github.com/Zawaer/countersign/blob/main/evidence/2234/facts.json)
-- ✅ `build.egress`: built on CRACI under a deny-by-default policy: only 13 TLS host patterns on ports 443 (github.com… [full text](https://github.com/Zawaer/countersign/blob/main/evidence/2234/facts.json)
-- ❌ `tests.mutation`: 8 mutants of the changed source lines: 5 killed, 3 survived; 3 of 6 mutated hunks have a killed mutant… [full text](https://github.com/Zawaer/countersign/blob/main/evidence/2234/facts.json) ([log](https://github.com/Zawaer/countersign/blob/main/evidence/2234/logs/mutation/))
-- ✅ `craci.sbom`: CRACI's job SBOM: 0 components (none); 0 NuGet, all in our restore graph (242 NuGet packages). [full text](https://github.com/Zawaer/countersign/blob/main/evidence/2234/facts.json)
-- ✅ `craci.network`: 220 connections to 13 hosts, 0 proxy violations: builds.dotnet.microsoft.com (468.2 MB), api.nuget.org (283.5… [full text](https://github.com/Zawaer/countersign/blob/main/evidence/2234/facts.json)
+- ✅ `deps.delta`: 238 packages on head (238 on base) across 30 projects; 0 added, 0 version changes, 0 removed; 0 new… [full text](https://github.com/toivokallio/countersign/blob/main/evidence/2234/facts.json)
+- ✅ `build.egress`: built on CRACI under a deny-by-default policy: only 13 TLS host patterns on ports 443 (github.com… [full text](https://github.com/toivokallio/countersign/blob/main/evidence/2234/facts.json)
+- ❌ `tests.mutation`: 8 mutants of the changed source lines: 5 killed, 3 survived; 3 of 6 mutated hunks have a killed mutant… [full text](https://github.com/toivokallio/countersign/blob/main/evidence/2234/facts.json) ([log](https://github.com/toivokallio/countersign/blob/main/evidence/2234/logs/mutation/))
+- ✅ `craci.sbom`: CRACI's job SBOM: 0 components (none); 0 NuGet, all in our restore graph (242 NuGet packages). [full text](https://github.com/toivokallio/countersign/blob/main/evidence/2234/facts.json)
+- ✅ `craci.network`: 220 connections to 13 hosts, 0 proxy violations: builds.dotnet.microsoft.com (468.2 MB), api.nuget.org (283.5… [full text](https://github.com/toivokallio/countersign/blob/main/evidence/2234/facts.json)
 
-[facts.json](https://github.com/Zawaer/countersign/blob/main/evidence/2234/facts.json)
+[facts.json](https://github.com/toivokallio/countersign/blob/main/evidence/2234/facts.json)
 
 </details>
 
 <details><summary>❌ <b>tests.execution_fail_without_fix</b>: the new runtime tests pass without the fix</summary>
 
 - new runtime tests pass on base source: 0/4 failed -> these runtime tests do NOT demonstrate the change (runtime behaviour they check is identical with and without the fix)
-- dotnet test (source reverted, tests kept) - ExecutionTests 9.0.321 ([log](https://github.com/Zawaer/countersign/blob/main/evidence/2234/logs/execution_fail_without_fix.ExecutionTests.build.log))
+- dotnet test (source reverted, tests kept) - ExecutionTests 9.0.321 ([log](https://github.com/toivokallio/countersign/blob/main/evidence/2234/logs/execution_fail_without_fix.ExecutionTests.build.log))
 
 </details>
 
 <details><summary>❌ <b>tests.mutation</b>: 3 of 8 planted mutants survive</summary>
 
 - 8 mutants of the changed source lines: 5 killed, 3 survived; 3 of 6 mutated hunks have a killed mutant; surviving hunks: TypeCollector.cs:1148, TypeCollector.cs:1163-1166, TypeCollector.cs:1179-1182
-- evidence/scripts/mutation.py + dotnet test (one mutant at a time, the targeted filter) 8.0.402 ([log](https://github.com/Zawaer/countersign/blob/main/evidence/2234/logs/mutation/))
+- evidence/scripts/mutation.py + dotnet test (one mutant at a time, the targeted filter) 8.0.402 ([log](https://github.com/toivokallio/countersign/blob/main/evidence/2234/logs/mutation/))
 
 </details>
 
@@ -174,7 +174,7 @@ All 19 tier drivers and the risk factors are under Full detail.
 
 - Already on base (6): Microsoft.NETCore.Jit 1.0.2 high GHSA-xcvr-qv8h-m7xw, NuGet.Packaging 6.8.0 critical GHSA-68w7-72jg-6qpp, NuGet.Packaging 6.8.0 low GHSA-g4vj-cjjj-v7hg, NuGet.Protocol 6.8.0 low GHSA-g4vj-cjjj-v7hg, System.Formats.Asn1 6.0.0 high GHSA-447r-wph3-92pm, System.Text.Encodings.Web 4.5.0 critical GHSA-ghhp-997w-qr28
 - SBOMs (CycloneDX): `evidence/base/sbom.cdx.json`, `evidence/2234/sbom.cdx.json`
-- `build.egress` **pass**: default deny, presets ['github'], 13 TLS host patterns; run https://github.com/Zawaer/countersign/actions/runs/43559084959; policy sha256 `31fafb855e98`
+- `build.egress` **pass**: default deny, presets ['github'], 13 TLS host patterns; run https://github.com/toivokallio/countersign/actions/runs/43559084959; policy sha256 `31fafb855e98`
 - `craci.network` **pass**: 220 connections to 13 hosts, 0 proxy violations: builds.dotnet.microsoft.com (468.2 MB), api.nuget.org (283.5 MB), github.com (19.3 MB), codeload.github.com (4.2 MB), pkgs.dev.azure.com (0.4 MB), ci.dot.net (44 kB); denied, not counted as the change's: 2928 certificate revocation lookups (CRL/OCSP over plain HTTP: crl3.digicert.com, crl4.digicert.com, ocsp.digicert.com, s.symcb.com, s.symcd.com, ts-crl.ws.symantec.com, ts-ocsp.ws.symantec.com), so package-signature revocation was not checked online; 3 request(s) during toolchain setup, before the change was built (aka.ms); 7 host(s) allowed by a preset or CRACI's own CI-service rule, not a listed TLS host (rules: github-actions-actions.githubusercontent.com, github-actions-cache-results-receiver.actions.githubusercontent.com, recorded-http-api.github.com)
 
 </details>
@@ -203,14 +203,14 @@ All 19 tier drivers and the risk factors are under Full detail.
 
 - claude-opus-5-5, Anthropic, prompt review-v1. Citations: 32 verified, 2 rejected. Findings: 4 verified, 0 rejected. 2 refusals.
 - Only Claude raised: [C1](#f-claude-C1), [C2](#f-claude-C2)
-- [review file](https://github.com/Zawaer/countersign/blob/main/reviews/2234/claude.json)
+- [review file](https://github.com/toivokallio/countersign/blob/main/reviews/2234/claude.json)
 
 </details>
 
 <details><summary>👤 <b>Codex</b> GPT-6: met 4 of 4 · 0 findings</summary>
 
 - GPT-6, OpenAI, prompt review-v1. Citations: 10 verified, 0 rejected. Findings: 0 verified, 0 rejected. 0 refusals.
-- [review file](https://github.com/Zawaer/countersign/blob/main/reviews/2234/codex.json)
+- [review file](https://github.com/toivokallio/countersign/blob/main/reviews/2234/codex.json)
 
 </details>
 
@@ -218,14 +218,14 @@ All 19 tier drivers and the risk factors are under Full detail.
 
 - nvidia/nemotron-3.5-super-vl-120b-a12b, NVIDIA, prompt review-v1. Citations: 41 verified, 1 rejected. Findings: 5 verified, 0 rejected. 4 refusals.
 - Only Nemotron raised: [N2](#f-nemotron-N2), [N3](#f-nemotron-N3), [N4](#f-nemotron-N4), [N5](#f-nemotron-N5)
-- [review file](https://github.com/Zawaer/countersign/blob/main/reviews/2234/nemotron.json)
+- [review file](https://github.com/toivokallio/countersign/blob/main/reviews/2234/nemotron.json)
 
 </details>
 
 <details><summary>⚖️ <b>Gemini</b> gemini-4-hydrogen: adjudicator, 1 ruling, advisory</summary>
 
 - [Gemini on N1: Claude's objection is supported](#chain-REQ-2234-N1)
-- Advisory: adds reasons, never clears. [rulings file](https://github.com/Zawaer/countersign/blob/main/reviews/2234/adjudication.gemini.json)
+- Advisory: adds reasons, never clears. [rulings file](https://github.com/toivokallio/countersign/blob/main/reviews/2234/adjudication.gemini.json)
 
 </details>
 
@@ -233,7 +233,7 @@ All 19 tier drivers and the risk factors are under Full detail.
 
 <details><summary>❓ Open questions: 5 for a human (+3 out of scope)</summary>
 
-- <a id="refusal-1"></a>**Whether this change resolves issue #2234 for users of the released 3.1.x packages** *Who:* analyzer area owner / maintainers choosing the target branch (raised by Claude). The facts and tests were produced against base 32258fdb (develop line), which does not contain the 3.1.1 regression. [full text](https://github.com/Zawaer/countersign/blob/main/reviews/2234/claude.json)
+- <a id="refusal-1"></a>**Whether this change resolves issue #2234 for users of the released 3.1.x packages** *Who:* analyzer area owner / maintainers choosing the target branch (raised by Claude). The facts and tests were produced against base 32258fdb (develop line), which does not contain the 3.1.1 regression. [full text](https://github.com/toivokallio/countersign/blob/main/reviews/2234/claude.json)
 - <a id="refusal-5"></a>**Runtime library behavior (src/MessagePack) and net472/netstandard builds** *Who:* Area owner (raised by Nemotron). Not run; the runtime library was not modified and only net8.0 was built.
 - <a id="refusal-6"></a>**Security review of analyzer deserializing untrusted input** *Who:* Security reviewer (raised by Nemotron). No security-specific evidence was provided and no security analysis was performed.
 - Whether [N1](#chain-REQ-2234-N1), [N2](#chain-REQ-2234-N2) are met. *Who:* Toivo
@@ -242,7 +242,7 @@ All 19 tier drivers and the risk factors are under Full detail.
 
 - <a id="refusal-2"></a>Whether the README section's list of diagnostics still reported for suppressed types is complete and accurate (who: docs owner)
 - <a id="refusal-3"></a>Parity with analyzer behavior in version 3.1.0 (who: Area owner or maintainer with access to the 3.1.0 release)
-- <a id="refusal-4"></a>Whether generation-only diagnostics (MsgPack011, MsgPack016, MsgPack017) are truly unreported on base for suppressed… [full text](https://github.com/Zawaer/countersign/blob/main/reviews/2234/nemotron.json) (who: Area owner)
+- <a id="refusal-4"></a>Whether generation-only diagnostics (MsgPack011, MsgPack016, MsgPack017) are truly unreported on base for suppressed… [full text](https://github.com/toivokallio/countersign/blob/main/reviews/2234/nemotron.json) (who: Area owner)
 
 </details>
 

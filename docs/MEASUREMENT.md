@@ -70,7 +70,7 @@ Routing, on the 109 historical PRs: the 24 the AI would clear (notify) need no h
 | countersign+canaries | 569.8 | 0.12 | 687.29 | 0.18 |
 <!-- numbers:end -->
 
-**Real time to merge through the gate (n=1, Sat 14 Nov):** the agent-written docs fix demo-docs1 ([demo PR #11](https://github.com/Zawaer/countersign-messagepack-demo/pull/11)), tier `notify`, went from PR opened (14:04:15 UTC) to merged (14:04:55 UTC) in **40 s**, of which the Countersign check took 22 s; no person was asked. One change: a demonstration that the green path works, not a rate.
+**Real time to merge through the gate (n=1, Sat 14 Nov):** the agent-written docs fix demo-docs1 ([demo PR #11](https://github.com/toivokallio/countersign-messagepack-demo/pull/11)), tier `notify`, went from PR opened (14:04:15 UTC) to merged (14:04:55 UTC) in **40 s**, of which the Countersign check took 22 s; no person was asked. One change: a demonstration that the green path works, not a rate.
 
 ## What the numbers say (and don't)
 

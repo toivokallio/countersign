@@ -1,6 +1,6 @@
 # Countersign (by Toivo & Rene, Junction 2026, Tieto challenge)
 
-**Demo:** [countersign.toivo.dev](https://countersign.toivo.dev/) (or open [site/index.html](site/index.html) locally) · **Video:** [youtu.be/we4yNkFmorg](https://youtu.be/we4yNkFmorg) · **Live PR flow:** [Zawaer/countersign-messagepack-demo](https://github.com/Zawaer/countersign-messagepack-demo/pulls?q=is%3Apr) (workflows in [examples/pr-flow](examples/pr-flow/)) · **Deck:** [docs/pitch/deck.pdf](docs/pitch/deck.pdf)
+**Demo:** [countersign.toivo.dev](https://countersign.toivo.dev/) (or open [site/index.html](site/index.html) locally) · **Video:** [youtu.be/we4yNkFmorg](https://youtu.be/we4yNkFmorg) · **Live PR flow:** [toivokallio/countersign-messagepack-demo](https://github.com/toivokallio/countersign-messagepack-demo/pulls?q=is%3Apr) (workflows in [examples/pr-flow](examples/pr-flow/)) · **Deck:** [docs/pitch/deck.pdf](docs/pitch/deck.pdf)
 
 > **AI reviews agent-written code under a mandate. It clears what it can prove, refuses what it can't, and a named human countersigns the rest.**
 
@@ -27,7 +27,7 @@ From a fresh clone (Python 3.11+ and [uv](https://docs.astral.sh/uv/); no API ke
 - Forge one line in a temp copy: `T=$(mktemp -d) && cp -r mandate requirements packs ledger keys $T && sed -i '3s/"version": "3"/"version": "4"/' $T/ledger/ledger.jsonl && uv run countersign verify-ledger --root $T` → `LEDGER INVALID`, `line 3: content does not match its hash (entry edited after it was written)`, exit code 1.
 - `scripts/demo.sh` → routes the changes; 2234 comes out `ask` to `Toivo` with its verified finding.
 - `python3 scripts/sync_numbers.py --check` → silent, exit code 0: every headline number matches its result file.
-- Live merge gate: [demo PR #2](https://github.com/Zawaer/countersign-messagepack-demo/pull/2) shows `countersign/tier` failing with "changes requested by Toivo (ledger #3)" and merging blocked; [PR #11](https://github.com/Zawaer/countersign-messagepack-demo/pull/11), a docs fix the AI cleared, is merged.
+- Live merge gate: [demo PR #2](https://github.com/toivokallio/countersign-messagepack-demo/pull/2) shows `countersign/tier` failing with "changes requested by Toivo (ledger #3)" and merging blocked; [PR #11](https://github.com/toivokallio/countersign-messagepack-demo/pull/11), a docs fix the AI cleared, is merged.
 
 ## How it works
 
@@ -52,7 +52,7 @@ Branch `ju26-issue-2234`, written by an agent: "The analyzer does not work if `S
 4. **What the AI found.** Claude C1 (major): the reported regression comes from upstream commit `1a74a620`, which is not in this branch's base. Claude C2 (minor): `Key(null)` on a positional record still crashes the analyzer. The pipeline ran Claude's probe test itself: it fails on the new and old code and passes on a control branch, so the crash is reproduced, not just claimed.
 5. **What the AI refused to decide.** N1 ("must not crash on invalid contracts"): Claude says not met, Codex and Nemotron say met, so it is not proven (the pack labels it NOT MET). Gemini, run in CI as the adjudicator, found Claude's objection supported (the unguarded cast at line 985, the reproduced crash) and sent the dispute to the owner. N2: Codex said met without verified evidence. Nemotron declined to judge two topics, the runtime library on other targets and security; both are sensitive, so they route to the owner. Four more refusals are out of scope for this change (among them whether it fixes #2234 for 3.1.x users, where nothing was built) and sit in one folded line.
 6. **What was not checked.** Other .NET targets, the runtime library's tests, benchmarks, and the mandate's standing gaps. The risk score prints every point with its reason.
-7. **Sign.** `countersign sign 2234 --as Toivo --decision request-changes --note "..."`. Only the named owner's key is accepted, and signing is refused if the pack changed. Toivo's private key is not in the repo. Toivo signed `request-changes`, and on the real pull request ([demo PR #2](https://github.com/Zawaer/countersign-messagepack-demo/pull/2)) the gate's status turns to failure and GitHub blocks the merge.
+7. **Sign.** `countersign sign 2234 --as Toivo --decision request-changes --note "..."`. Only the named owner's key is accepted, and signing is refused if the pack changed. Toivo's private key is not in the repo. Toivo signed `request-changes`, and on the real pull request ([demo PR #2](https://github.com/toivokallio/countersign-messagepack-demo/pull/2)) the gate's status turns to failure and GitHub blocks the merge.
 8. **Try to tamper.** Copy `ledger/` to `/tmp/t`, edit one line, run `countersign verify-ledger --inputs /tmp/t`: `LEDGER INVALID: line 2: content does not match its hash`.
 
 What the owner learns from the pack: the change fixes a different bug, half its new tests prove nothing, the reviewers disagree on the no-crash clause, and a `Key(null)` crash remains. What they decide: request changes or accept that risk, under their name.
@@ -72,7 +72,7 @@ Four were written by an agent (Tieto's branches). Three are small merged upstrea
 | [up-2022](packs/up-2022/pack.md) | 2 files, +29 −0 | `ask` | All clauses proven, but Nemotron refused to judge runtime deserialization security, a topic on the mandate's list of terms that always ask. |
 | [up-1934](packs/up-1934/pack.md) | 6 test files, +26 −22 | `ask` | All clauses proven, but Nemotron refused to judge the build on other target frameworks, and `build` is a mandated check. |
 | [up-1967](packs/up-1967/pack.md) | 1 doc file, +1 −1 | `notify` | A one-line README anchor fix. All three reviewers agree and the anchor check passes, so the AI clears it and tells Rene. |
-| [demo-docs1](packs/demo-docs1/pack.md) | 1 doc file, +1 −1 | `notify` | An agent-written README link fix in the demo repo. Cleared by the AI and **merged through the gate in 40 s** ([PR #11](https://github.com/Zawaer/countersign-messagepack-demo/pull/11)); Rene was told, not asked. |
+| [demo-docs1](packs/demo-docs1/pack.md) | 1 doc file, +1 −1 | `notify` | An agent-written README link fix in the demo repo. Cleared by the AI and **merged through the gate in 40 s** ([PR #11](https://github.com/toivokallio/countersign-messagepack-demo/pull/11)); Rene was told, not asked. |
 
 <!--n:real_routed-->6<!--/n--> of <!--n:real_changes-->8<!--/n--> go to a human. The AI clears only the two docs fixes.
 

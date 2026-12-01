@@ -30,9 +30,9 @@ All 16 tier drivers and the risk factors are under Full detail.
 
 > Add ExcludeFromCodeCoverage attribute to generated code.
 
-- **Claude** not met (5 of 6 cited verified): On net5+ consumers the attribute is emitted on every generated type (AllGeneratedTypesAreExcludedFromCodeCoverage passes at head and fails… [full text](https://github.com/Zawaer/countersign/blob/main/reviews/2297/claude.json)
-- **Codex** met (3 of 4 cited verified): The formatter template conditionally emits ExcludeFromCodeCoverage, and tests confirm generated types receive the attribute and that its… [full text](https://github.com/Zawaer/countersign/blob/main/reviews/2297/codex.json)
-- **Nemotron** met (10 of 11 cited verified): All six source-generator templates emit [global::System.Diagnostics.CodeAnalysis.ExcludeFromCodeCoverage] behind the #if !NETSTANDARD2_0 &&… [full text](https://github.com/Zawaer/countersign/blob/main/reviews/2297/nemotron.json)
+- **Claude** not met (5 of 6 cited verified): On net5+ consumers the attribute is emitted on every generated type (AllGeneratedTypesAreExcludedFromCodeCoverage passes at head and fails… [full text](https://github.com/toivokallio/countersign/blob/main/reviews/2297/claude.json)
+- **Codex** met (3 of 4 cited verified): The formatter template conditionally emits ExcludeFromCodeCoverage, and tests confirm generated types receive the attribute and that its… [full text](https://github.com/toivokallio/countersign/blob/main/reviews/2297/codex.json)
+- **Nemotron** met (10 of 11 cited verified): All six source-generator templates emit [global::System.Diagnostics.CodeAnalysis.ExcludeFromCodeCoverage] behind the #if !NETSTANDARD2_0 &&… [full text](https://github.com/toivokallio/countersign/blob/main/reviews/2297/nemotron.json)
 - Checks: `build` pass, `tests.targeted` pass
 - Fail without the fix: `AllGeneratedTypesAreExcludedFromCodeCoverage`, `ExcludeAttributeIsGuardedForTargetsWhereItIsUnavailable`
 - Would settle it: A fix, or evidence that refutes Claude's objection
@@ -46,8 +46,8 @@ All 16 tier drivers and the risk factors are under Full detail.
 
 <details><summary>🐞 <b>Claude C1</b> major: Coverage attribute is suppressed for netstandard2.0 and .NET Framework consumers based on a false premise · ResolverTemplate.tt:14</summary>
 
-- The templates guard the attribute with '#if !NETSTANDARD2_0 && !NETFRAMEWORK'. [full text](https://github.com/Zawaer/countersign/blob/main/reviews/2297/claude.json)
-- **Fix:** Drop the #if guard and emit [global::System.Diagnostics.CodeAnalysis.ExcludeFromCodeCoverage] unconditionally; replace the guard test with… [full text](https://github.com/Zawaer/countersign/blob/main/reviews/2297/claude.json)
+- The templates guard the attribute with '#if !NETSTANDARD2_0 && !NETFRAMEWORK'. [full text](https://github.com/toivokallio/countersign/blob/main/reviews/2297/claude.json)
+- **Fix:** Drop the #if guard and emit [global::System.Diagnostics.CodeAnalysis.ExcludeFromCodeCoverage] unconditionally; replace the guard test with… [full text](https://github.com/toivokallio/countersign/blob/main/reviews/2297/claude.json)
 - Sets ask: 
 - Cited: [`ResolverTemplate.tt:14`](#ev-8a0e2d6f3d)
 
@@ -57,8 +57,8 @@ All 16 tier drivers and the risk factors are under Full detail.
 
 <details><summary>🐞 <b>Claude v1.C2</b> major: Attribute on the generated half of user-declared partial resolvers can break builds (CS0579) and silently hides user code · ResolverTemplate.tt:15</summary>
 
-- The resolver and composite resolver templates emit '[ExcludeFromCodeCoverage] partial class <ResolverName>' for a class the user declares… [full text](https://github.com/Zawaer/countersign/blob/main/reviews/2297/claude.json)
-- **Fix:** On the user-declared partial resolver, put the attribute on the generated members (Instance field, GetFormatter method, nested… [full text](https://github.com/Zawaer/countersign/blob/main/reviews/2297/claude.json)
+- The resolver and composite resolver templates emit '[ExcludeFromCodeCoverage] partial class <ResolverName>' for a class the user declares… [full text](https://github.com/toivokallio/countersign/blob/main/reviews/2297/claude.json)
+- **Fix:** On the user-declared partial resolver, put the attribute on the generated members (Instance field, GetFormatter method, nested… [full text](https://github.com/toivokallio/countersign/blob/main/reviews/2297/claude.json)
 - Sets ask: 
 - Cited: [`ResolverTemplate.tt:15`](#ev-0cbe903c62)
 
@@ -66,8 +66,8 @@ All 16 tier drivers and the risk factors are under Full detail.
 
 <details><summary>🐞 2 more findings (minor, info)</summary>
 
-- <a id="f-claude-C2"></a>⚪ **info** 237-file change is dominated by regenerated test resources (Claude C2): 228 of 237 files are regenerated expected-output resources. [full text](https://github.com/Zawaer/countersign/blob/main/reviews/2297/claude.json)
-- <a id="f-nemotron-N1"></a>🟡 **minor** Unrelated formatting change in TransformUtilities.cs outside the requirement scope (Nemotron N1): TransformUtilities.cs line 58 changed the brace emission for nested types that carry type constraints from emitting… [full text](https://github.com/Zawaer/countersign/blob/main/reviews/2297/nemotron.json)
+- <a id="f-claude-C2"></a>⚪ **info** 237-file change is dominated by regenerated test resources (Claude C2): 228 of 237 files are regenerated expected-output resources. [full text](https://github.com/toivokallio/countersign/blob/main/reviews/2297/claude.json)
+- <a id="f-nemotron-N1"></a>🟡 **minor** Unrelated formatting change in TransformUtilities.cs outside the requirement scope (Nemotron N1): TransformUtilities.cs line 58 changed the brace emission for nested types that carry type constraints from emitting… [full text](https://github.com/toivokallio/countersign/blob/main/reviews/2297/nemotron.json)
 
 </details>
 
@@ -77,19 +77,19 @@ All 16 tier drivers and the risk factors are under Full detail.
 
 <details><summary>✅ 11 of 11 checks pass</summary>
 
-- ✅ `build`: 0 errors, 1 unique warnings ([log](https://github.com/Zawaer/countersign/blob/main/evidence/2297/logs/build.log))
-- ✅ `tests.targeted`: 2 passed, 0 failed, 0 skipped (2 new tests in run) ([log](https://github.com/Zawaer/countersign/blob/main/evidence/2297/logs/tests_targeted.1.log))
-- ✅ `tests.fail_without_fix`: new tests fail on base source: 2/2 failed -> tests do cover the change ([log](https://github.com/Zawaer/countersign/blob/main/evidence/2297/logs/tests_fail_without_fix.1.log))
-- ✅ `tests.full_suite`: tests/MessagePack.SourceGenerator.Tests: 169 tests, 169 passed, 0 failed (0 not failing on base, 0 also… [full text](https://github.com/Zawaer/countersign/blob/main/evidence/2297/facts.json) ([log](https://github.com/Zawaer/countersign/blob/main/evidence/2297/logs/tests_full_suite.log))
-- ✅ `public_api`: no public API changes: no PublicAPI.Shipped/Unshipped.txt changed, no public/protected declarations added or… [full text](https://github.com/Zawaer/countersign/blob/main/evidence/2297/facts.json)
+- ✅ `build`: 0 errors, 1 unique warnings ([log](https://github.com/toivokallio/countersign/blob/main/evidence/2297/logs/build.log))
+- ✅ `tests.targeted`: 2 passed, 0 failed, 0 skipped (2 new tests in run) ([log](https://github.com/toivokallio/countersign/blob/main/evidence/2297/logs/tests_targeted.1.log))
+- ✅ `tests.fail_without_fix`: new tests fail on base source: 2/2 failed -> tests do cover the change ([log](https://github.com/toivokallio/countersign/blob/main/evidence/2297/logs/tests_fail_without_fix.1.log))
+- ✅ `tests.full_suite`: tests/MessagePack.SourceGenerator.Tests: 169 tests, 169 passed, 0 failed (0 not failing on base, 0 also… [full text](https://github.com/toivokallio/countersign/blob/main/evidence/2297/facts.json) ([log](https://github.com/toivokallio/countersign/blob/main/evidence/2297/logs/tests_full_suite.log))
+- ✅ `public_api`: no public API changes: no PublicAPI.Shipped/Unshipped.txt changed, no public/protected declarations added or… [full text](https://github.com/toivokallio/countersign/blob/main/evidence/2297/facts.json)
 - ✅ `analyzers`: no new warnings
 - ✅ `injection_scan`: no text addressed to automated reviewers in the added lines, commit message or PR text
-- ✅ `deps.delta`: 238 packages on head (238 on base) across 30 projects; 0 added, 0 version changes, 0 removed; 0 new… [full text](https://github.com/Zawaer/countersign/blob/main/evidence/2297/facts.json)
-- ✅ `build.egress`: built on CRACI under a deny-by-default policy: only 13 TLS host patterns on ports 443 (github.com… [full text](https://github.com/Zawaer/countersign/blob/main/evidence/2297/facts.json)
-- ✅ `craci.sbom`: CRACI's job SBOM: 0 components (none); 0 NuGet, all in our restore graph (242 NuGet packages). [full text](https://github.com/Zawaer/countersign/blob/main/evidence/2297/facts.json)
-- ✅ `craci.network`: 181 connections to 13 hosts, 0 proxy violations: builds.dotnet.microsoft.com (468.1 MB), api.nuget.org (271.4… [full text](https://github.com/Zawaer/countersign/blob/main/evidence/2297/facts.json)
+- ✅ `deps.delta`: 238 packages on head (238 on base) across 30 projects; 0 added, 0 version changes, 0 removed; 0 new… [full text](https://github.com/toivokallio/countersign/blob/main/evidence/2297/facts.json)
+- ✅ `build.egress`: built on CRACI under a deny-by-default policy: only 13 TLS host patterns on ports 443 (github.com… [full text](https://github.com/toivokallio/countersign/blob/main/evidence/2297/facts.json)
+- ✅ `craci.sbom`: CRACI's job SBOM: 0 components (none); 0 NuGet, all in our restore graph (242 NuGet packages). [full text](https://github.com/toivokallio/countersign/blob/main/evidence/2297/facts.json)
+- ✅ `craci.network`: 181 connections to 13 hosts, 0 proxy violations: builds.dotnet.microsoft.com (468.1 MB), api.nuget.org (271.4… [full text](https://github.com/toivokallio/countersign/blob/main/evidence/2297/facts.json)
 
-[facts.json](https://github.com/Zawaer/countersign/blob/main/evidence/2297/facts.json)
+[facts.json](https://github.com/toivokallio/countersign/blob/main/evidence/2297/facts.json)
 
 </details>
 
@@ -103,7 +103,7 @@ All 16 tier drivers and the risk factors are under Full detail.
 
 - Already on base (6): Microsoft.NETCore.Jit 1.0.2 high GHSA-xcvr-qv8h-m7xw, NuGet.Packaging 6.8.0 critical GHSA-68w7-72jg-6qpp, NuGet.Packaging 6.8.0 low GHSA-g4vj-cjjj-v7hg, NuGet.Protocol 6.8.0 low GHSA-g4vj-cjjj-v7hg, System.Formats.Asn1 6.0.0 high GHSA-447r-wph3-92pm, System.Text.Encodings.Web 4.5.0 critical GHSA-ghhp-997w-qr28
 - SBOMs (CycloneDX): `evidence/base/sbom.cdx.json`, `evidence/2297/sbom.cdx.json`
-- `build.egress` **pass**: default deny, presets ['github'], 13 TLS host patterns; run https://github.com/Zawaer/countersign/actions/runs/43559099382; policy sha256 `31fafb855e98`
+- `build.egress` **pass**: default deny, presets ['github'], 13 TLS host patterns; run https://github.com/toivokallio/countersign/actions/runs/43559099382; policy sha256 `31fafb855e98`
 - `craci.network` **pass**: 181 connections to 13 hosts, 0 proxy violations: builds.dotnet.microsoft.com (468.1 MB), api.nuget.org (271.4 MB), github.com (19.3 MB), codeload.github.com (4.2 MB), pkgs.dev.azure.com (0.2 MB), ci.dot.net (44 kB); denied, not counted as the change's: 2904 certificate revocation lookups (CRL/OCSP over plain HTTP: crl3.digicert.com, crl4.digicert.com, ocsp.digicert.com, s.symcb.com, s.symcd.com, ts-crl.ws.symantec.com, ts-ocsp.ws.symantec.com), so package-signature revocation was not checked online; 3 request(s) during toolchain setup, before the change was built (aka.ms); 7 host(s) allowed by a preset or CRACI's own CI-service rule, not a listed TLS host (rules: github-actions-actions.githubusercontent.com, github-actions-cache-results-receiver.actions.githubusercontent.com, recorded-http-api.github.com)
 
 </details>
@@ -115,7 +115,7 @@ All 16 tier drivers and the risk factors are under Full detail.
 
 <details><summary>❓ Not run: 8 checks, 4 standing gaps</summary>
 
-- `tests.execution` (facts.json not_run): SDK 8.0.402 ships Roslyn 4.11 but MessagePack.SourceGenerator references Microsoft.CodeAnalysis 4.12.0, so csc refuses to load the generator (warning CS9057)… [full text](https://github.com/Zawaer/countersign/blob/main/evidence/2297/facts.json)
+- `tests.execution` (facts.json not_run): SDK 8.0.402 ships Roslyn 4.11 but MessagePack.SourceGenerator references Microsoft.CodeAnalysis 4.12.0, so csc refuses to load the generator (warning CS9057)… [full text](https://github.com/toivokallio/countersign/blob/main/evidence/2297/facts.json)
 - `tests.MessagePack.Tests` (facts.json not_run): runtime library src/MessagePack not modified by the change; suite not run
 - `build.net472/netstandard` (facts.json not_run): only the net8.0 slice of src/MessagePack was built (Linux container, Debug)
 - `benchmarks` (facts.json not_run): no runtime serialization hot path touched (generator/analyzer only)
@@ -133,21 +133,21 @@ All 16 tier drivers and the risk factors are under Full detail.
 
 - claude-opus-5-5, Anthropic, prompt review-v1. Citations: 14 verified, 0 rejected. Findings: 3 verified, 0 rejected. 3 refusals.
 - Only Claude raised: [C1](#f-claude-C1), [v1.C2](#f-claude-v1.C2)
-- [review file](https://github.com/Zawaer/countersign/blob/main/reviews/2297/claude.json)
+- [review file](https://github.com/toivokallio/countersign/blob/main/reviews/2297/claude.json)
 
 </details>
 
 <details><summary>👤 <b>Codex</b> GPT-6: met 1 of 1 · 0 findings</summary>
 
 - GPT-6, OpenAI, prompt review-v1. Citations: 4 verified, 0 rejected. Findings: 0 verified, 0 rejected. 1 refusals.
-- [review file](https://github.com/Zawaer/countersign/blob/main/reviews/2297/codex.json)
+- [review file](https://github.com/toivokallio/countersign/blob/main/reviews/2297/codex.json)
 
 </details>
 
 <details><summary>👤 <b>Nemotron</b> nemotron-3.5-super-vl-120b-a12b: met 1 of 1 · 1 finding</summary>
 
 - nvidia/nemotron-3.5-super-vl-120b-a12b, NVIDIA, prompt review-v1. Citations: 13 verified, 0 rejected. Findings: 1 verified, 0 rejected. 2 refusals.
-- [review file](https://github.com/Zawaer/countersign/blob/main/reviews/2297/nemotron.json)
+- [review file](https://github.com/toivokallio/countersign/blob/main/reviews/2297/nemotron.json)
 
 </details>
 
@@ -157,12 +157,12 @@ All 16 tier drivers and the risk factors are under Full detail.
 
 <details><summary>❓ Open questions: 2 for a human (+5 out of scope)</summary>
 
-- <a id="refusal-6"></a>**runtime execution of generated formatters/resolvers (execution tests)** *Who:* area owner / maintainer, after moving to an SDK with Roslyn >= 4.12 (raised by Nemotron). tests.execution was not run: SDK 8.0.402 ships Roslyn 4.11 while the generator references Microsoft.CodeAnalysis… [full text](https://github.com/Zawaer/countersign/blob/main/reviews/2297/nemotron.json)
+- <a id="refusal-6"></a>**runtime execution of generated formatters/resolvers (execution tests)** *Who:* area owner / maintainer, after moving to an SDK with Roslyn >= 4.12 (raised by Nemotron). tests.execution was not run: SDK 8.0.402 ships Roslyn 4.11 while the generator references Microsoft.CodeAnalysis… [full text](https://github.com/toivokallio/countersign/blob/main/reviews/2297/nemotron.json)
 - Whether [F1](#chain-REQ-2297-F1) is met. *Who:* Toivo
 
 <a id="refused-peripheral"></a>5 peripheral refusals (out of scope for this change):
 
-- <a id="refusal-1"></a>Whether all 228 regenerated test resource files differ from base only by the coverage attribute and the brace/newline… [full text](https://github.com/Zawaer/countersign/blob/main/reviews/2297/claude.json) (who: source-generator area owner (diff-filter the resources))
+- <a id="refusal-1"></a>Whether all 228 regenerated test resource files differ from base only by the coverage attribute and the brace/newline… [full text](https://github.com/toivokallio/countersign/blob/main/reviews/2297/claude.json) (who: source-generator area owner (diff-filter the resources))
 - <a id="refusal-2"></a>Effect on generated code in consumers built with older compilers or with ImplicitUsings/nullable settings (who: source-generator area owner)
 - <a id="refusal-3"></a>The TransformUtilities brace change ('{' to '{\r\n' when constraints exist): intended fix or incidental (who: source-generator area owner)
 - <a id="refusal-4"></a>Coverage of generated code not exercised by the supplied generator test fixture (who: area owner)

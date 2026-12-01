@@ -1,17 +1,17 @@
 # Countersign in a pull-request flow
 
 The four agent-written changes are open as pull requests in our copy of the challenge repo,
-[Zawaer/countersign-messagepack-demo](https://github.com/Zawaer/countersign-messagepack-demo) (base `32258fdb`),
+[toivokallio/countersign-messagepack-demo](https://github.com/toivokallio/countersign-messagepack-demo) (base `32258fdb`),
 each with Countersign's evidence pack as a comment, a `countersign/tier` status that `main` requires, and the owner
 named in the signed mandate assigned:
 
 | PR | Change | Tier | `countersign/tier` | Owner |
 |---|---|---|---|---|
-| [#1](https://github.com/Zawaer/countersign-messagepack-demo/pull/1) | 2283, 4 files | ask | pending: awaiting countersignature by Toivo | Toivo (Zawaer) |
-| [#2](https://github.com/Zawaer/countersign-messagepack-demo/pull/2) | 2234, 4 files | ask | failure: changes requested by Toivo (signed, ledger #3); merge blocked | Toivo (Zawaer) |
-| [#3](https://github.com/Zawaer/countersign-messagepack-demo/pull/3) | 2129, 28 files | block | failure: risk score (failing checks, critical area, size) | Toivo (Zawaer) |
-| [#4](https://github.com/Zawaer/countersign-messagepack-demo/pull/4) | 2297, 237 files | block | failure: split-large-change | Toivo (Zawaer) |
-| [#11](https://github.com/Zawaer/countersign-messagepack-demo/pull/11) | demo-docs1, 1 file (merged) | notify | success: AI-cleared: notify under mandate v6 | Rene (notified) |
+| [#1](https://github.com/toivokallio/countersign-messagepack-demo/pull/1) | 2283, 4 files | ask | pending: awaiting countersignature by Toivo | Toivo (Zawaer) |
+| [#2](https://github.com/toivokallio/countersign-messagepack-demo/pull/2) | 2234, 4 files | ask | failure: changes requested by Toivo (signed, ledger #3); merge blocked | Toivo (Zawaer) |
+| [#3](https://github.com/toivokallio/countersign-messagepack-demo/pull/3) | 2129, 28 files | block | failure: risk score (failing checks, critical area, size) | Toivo (Zawaer) |
+| [#4](https://github.com/toivokallio/countersign-messagepack-demo/pull/4) | 2297, 237 files | block | failure: split-large-change | Toivo (Zawaer) |
+| [#11](https://github.com/toivokallio/countersign-messagepack-demo/pull/11) | demo-docs1, 1 file (merged) | notify | success: AI-cleared: notify under mandate v6 | Rene (notified) |
 
 ## The flow
 
@@ -37,7 +37,7 @@ the decision, the note, the tier, the mandate's sha256 and the sign-off statemen
 cannot sign for anyone; it can only check. The owner runs, from a clone of the demo repo:
 
 ```bash
-PYTHONPATH=.countersign/snapshot python -m countersign.github sign-pr 1 --gh-repo Zawaer/countersign-messagepack-demo \
+PYTHONPATH=.countersign/snapshot python -m countersign.github sign-pr 1 --gh-repo toivokallio/countersign-messagepack-demo \
   --as Toivo --decision accept --note "..." --key <path to toivo.key> --post
 ```
 
@@ -76,7 +76,7 @@ new snapshot to `main` means switching that off for the push and back on).
 
 ### First AI-cleared merge
 
-[PR #11](https://github.com/Zawaer/countersign-messagepack-demo/pull/11) is an agent-written one-line README fix (change
+[PR #11](https://github.com/toivokallio/countersign-messagepack-demo/pull/11) is an agent-written one-line README fix (change
 `demo-docs1`, branch `ju26-demo-docs1`): the table-of-contents link `#migration-notes-from-v1x` pointed nowhere, and now
 points to `#migration-notes-from-prior-versions`. All three reviewers proved both docs clauses and `docs.anchors` passed;
 two questions they declined (Markdown rendering was not checked) made it `notify`, not `silent`. The Countersign Gate App
@@ -92,16 +92,16 @@ the pinned commit, signature checked); the pack and its sha256; the sticky comme
 ledger check; and the merge gate. Owner signatures are verified with the real Ed25519 keys in `keys/`.
 
 Recorded: the reviewers' output (`reviews/<n>/`), the adjudication and the build/test results in `evidence/<n>/facts.json`
-come from Zawaer/countersign at the pinned commit (`.countersign/snapshot/PINNED`). Every comment says so:
+come from toivokallio/countersign at the pinned commit (`.countersign/snapshot/PINNED`). Every comment says so:
 *"Recorded reviews; a live run calls the reviewers with the same prompt"* (`prompts/review-v1.md`). A live run adds
-`countersign review-llm` per reviewer (API keys as CI secrets, as in Zawaer/countersign's own CI) and the dotnet
+`countersign review-llm` per reviewer (API keys as CI secrets, as in toivokallio/countersign's own CI) and the dotnet
 facts job before the pack step. The green AI-cleared path is exercised once for real, on PR #11 (below), and otherwise by tests.
 
-Why vendored: Zawaer/countersign was private during the event, and we did not want to add a cross-repo secret for a demo. The pipeline
+Why vendored: toivokallio/countersign was private during the event, and we did not want to add a cross-repo secret for a demo. The pipeline
 code and recorded inputs are copied into `.countersign/snapshot/` with the source commit in `PINNED`
 (`.countersign/vendor.sh` refreshes it). To check out the pinned commit instead, add one repo secret: a fine-grained
-token with *Contents: read-only* on Zawaer/countersign only, used by `actions/checkout` with `repository:` and `ref:`.
-Making Zawaer/countersign public removes the need for both.
+token with *Contents: read-only* on toivokallio/countersign only, used by `actions/checkout` with `repository:` and `ref:`.
+Making toivokallio/countersign public removes the need for both.
 
 Runner: the workflows follow the team's CRACI pattern (`runs-on: ${{ vars.CI_RUNNER || 'ubuntu-24.04' }}` plus a
 `cracicorp/setup` step). The demo repo runs on GitHub-hosted runners until the CRACI GitHub App covers it; then set the

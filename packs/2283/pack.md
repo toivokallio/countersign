@@ -43,10 +43,10 @@ All 15 tier drivers and the risk factors are under Full detail.
 
 > The MsgPack00x analyzer must not throw (no AD0001) for the same input.
 
-- The tests supporting REQ-2283-F2 (the new tests its reviewers cite: ClosedGenericRecordStruct_FromMetadataReference, ClosedGenericStruct_FromMetadataReference)… [full text](https://github.com/Zawaer/countersign/blob/main/packs/2283/pack.json)
-- **Claude** met (4 of 5 cited verified): The new tests run MsgPack00xMessagePackAnalyzer through VerifyCS expecting zero diagnostics; on base all three fail with AD0001… [full text](https://github.com/Zawaer/countersign/blob/main/reviews/2283/claude.json)
-- **Codex** met (2 of 3 cited verified): The failing-without-fix evidence records AD0001 for the new metadata-reference cases on base source, while all three cases pass with the… [full text](https://github.com/Zawaer/countersign/blob/main/reviews/2283/codex.json)
-- **Nemotron** met (4 of 4 cited verified): On base the same three tests failed with AD0001 (analyzer threw IndexOutOfRangeException); on head they pass with zero diagnostics because… [full text](https://github.com/Zawaer/countersign/blob/main/reviews/2283/nemotron.json)
+- The tests supporting REQ-2283-F2 (the new tests its reviewers cite: ClosedGenericRecordStruct_FromMetadataReference, ClosedGenericStruct_FromMetadataReference)… [full text](https://github.com/toivokallio/countersign/blob/main/packs/2283/pack.json)
+- **Claude** met (4 of 5 cited verified): The new tests run MsgPack00xMessagePackAnalyzer through VerifyCS expecting zero diagnostics; on base all three fail with AD0001… [full text](https://github.com/toivokallio/countersign/blob/main/reviews/2283/claude.json)
+- **Codex** met (2 of 3 cited verified): The failing-without-fix evidence records AD0001 for the new metadata-reference cases on base source, while all three cases pass with the… [full text](https://github.com/toivokallio/countersign/blob/main/reviews/2283/codex.json)
+- **Nemotron** met (4 of 4 cited verified): On base the same three tests failed with AD0001 (analyzer threw IndexOutOfRangeException); on head they pass with zero diagnostics because… [full text](https://github.com/toivokallio/countersign/blob/main/reviews/2283/nemotron.json)
 - Checks: `build` pass, `tests.targeted` pass
 - Fail without the fix: `ClosedGenericStruct_FromMetadataReference`, `ClosedGenericRecordStruct_FromMetadataReference`
 - Would settle it: A test that fails on a mutant of the lines this clause depends on (tests.mutation)
@@ -73,11 +73,11 @@ All 15 tier drivers and the risk factors are under Full detail.
 
 > Existing analyzer diagnostics for types declared in the current compilation keep working unchanged (no regressions in the existing test suite).
 
-- **Claude** not met (1 of 5 cited verified): The existing suite passes (170/170, no new failures), so the parenthetical part holds, but the clause's main statement does not: the… [full text](https://github.com/Zawaer/countersign/blob/main/reviews/2283/claude.json)
+- **Claude** not met (1 of 5 cited verified): The existing suite passes (170/170, no new failures), so the parenthetical part holds, but the clause's main statement does not: the… [full text](https://github.com/toivokallio/countersign/blob/main/reviews/2283/claude.json)
 - **Codex** met (0 of 1 cited verified): The source-generator test suite passes in full after the change.
-- **Nemotron** met (1 of 1 cited verified): Full suite on head: 170 passed, 0 failed, with no failures that also fail on base and no new failures, so existing analyzer diagnostics for… [full text](https://github.com/Zawaer/countersign/blob/main/reviews/2283/nemotron.json)
+- **Nemotron** met (1 of 1 cited verified): Full suite on head: 170 passed, 0 failed, with no failures that also fail on base and no new failures, so existing analyzer diagnostics for… [full text](https://github.com/toivokallio/countersign/blob/main/reviews/2283/nemotron.json)
 - Checks: `build` pass, `tests.full_suite` pass
-- **Gemini on N1: Claude's objection is supported** (advisory): The existing 170-test suite passes, but facts.json repro.claude.C1 confirms a regression on head when an in-compilation type is reached… Would settle it: Area owner ruling on whether REQ-2283-N1 covers uncovered cross-assembly generic scenarios (repro.claude.C1) or is… [full ruling](https://github.com/Zawaer/countersign/blob/main/reviews/2283/adjudication.gemini.json)
+- **Gemini on N1: Claude's objection is supported** (advisory): The existing 170-test suite passes, but facts.json repro.claude.C1 confirms a regression on head when an in-compilation type is reached… Would settle it: Area owner ruling on whether REQ-2283-N1 covers uncovered cross-assembly generic scenarios (repro.claude.C1) or is… [full ruling](https://github.com/toivokallio/countersign/blob/main/reviews/2283/adjudication.gemini.json)
 - Cited: [`TypeCollector.cs:1341`](#ev-d1a7e0fbac)
 
 </details>
@@ -100,19 +100,19 @@ All 15 tier drivers and the risk factors are under Full detail.
 
 <details><summary>🐞 <b>Claude C1</b> major: Location filter silently drops MsgPack003 about an in-compilation type reached through a metadata generic 🧪 reproduced · TypeCollector.cs:1446</summary>
 
-- ReportIfLocatedInCompilation drops every diagnostic whose location is not a source location in this compilation, including Location.None… [full text](https://github.com/Zawaer/countersign/blob/main/reviews/2283/claude.json)
+- ReportIfLocatedInCompilation drops every diagnostic whose location is not a source location in this compilation, including Location.None… [full text](https://github.com/toivokallio/countersign/blob/main/reviews/2283/claude.json)
 - 🧪 `repro.claude.C1`: reproduced by the pipeline: failed on head (claim: failed), passed on base (claim: passed)
-- **Fix:** Instead of dropping, relocate: when a diagnostic's location is not in this compilation, re-report it at the nearest in-compilation location… [full text](https://github.com/Zawaer/countersign/blob/main/reviews/2283/claude.json)
+- **Fix:** Instead of dropping, relocate: when a diagnostic's location is not in this compilation, re-report it at the nearest in-compilation location… [full text](https://github.com/toivokallio/countersign/blob/main/reviews/2283/claude.json)
 - Sets ask: reproduced by the pipeline (repro.claude.C1)
-- **Gemini on Claude C1: backs 1 of 2 of its claims** (advisory): The location-filtering behavior and base-vs-head behavioral difference are supported by TypeCollector.cs:1341,1446 and facts.json… Would settle it: An automated test in MessagePack.SourceGenerator.Tests matching repro.claude.C1 (metadata generic class Lib.Item<T>… [full ruling](https://github.com/Zawaer/countersign/blob/main/reviews/2283/adjudication.gemini.json)
+- **Gemini on Claude C1: backs 1 of 2 of its claims** (advisory): The location-filtering behavior and base-vs-head behavioral difference are supported by TypeCollector.cs:1341,1446 and facts.json… Would settle it: An automated test in MessagePack.SourceGenerator.Tests matching repro.claude.C1 (metadata generic class Lib.Item<T>… [full ruling](https://github.com/toivokallio/countersign/blob/main/reviews/2283/adjudication.gemini.json)
 - Cited: [`TypeCollector.cs:1446`](#ev-6afda546ae)
 
 </details>
 
 <details><summary>🐞 2 more findings (minor, info)</summary>
 
-- <a id="f-claude-C2"></a>🟡 **minor** BothStringAndIntKeyAreNull is now silently suppressed for positional record properties in source (Claude C2): GetPropertyIdentifierLocation returns null when the property's syntax is a ParameterSyntax (positional record), so with… [full text](https://github.com/Zawaer/countersign/blob/main/reviews/2283/claude.json)
-- <a id="f-claude-C3"></a>⚪ **info** Fix treats the symptom location; metadata struct backing fields are still walked as members (Claude C3): The crash comes from Roslyn importing private (compiler-generated backing) fields of metadata structs, which… [full text](https://github.com/Zawaer/countersign/blob/main/reviews/2283/claude.json)
+- <a id="f-claude-C2"></a>🟡 **minor** BothStringAndIntKeyAreNull is now silently suppressed for positional record properties in source (Claude C2): GetPropertyIdentifierLocation returns null when the property's syntax is a ParameterSyntax (positional record), so with… [full text](https://github.com/toivokallio/countersign/blob/main/reviews/2283/claude.json)
+- <a id="f-claude-C3"></a>⚪ **info** Fix treats the symptom location; metadata struct backing fields are still walked as members (Claude C3): The crash comes from Roslyn importing private (compiler-generated backing) fields of metadata structs, which… [full text](https://github.com/toivokallio/countersign/blob/main/reviews/2283/claude.json)
 
 </details>
 
@@ -122,28 +122,28 @@ All 15 tier drivers and the risk factors are under Full detail.
 
 <details><summary>⚠️ 12 of 13 checks pass</summary>
 
-- ✅ `build`: 0 errors, 1 unique warnings ([log](https://github.com/Zawaer/countersign/blob/main/evidence/2283/logs/build.log))
-- ✅ `tests.targeted`: 19 passed, 0 failed, 0 skipped (3 new tests in run) ([log](https://github.com/Zawaer/countersign/blob/main/evidence/2283/logs/tests_targeted.1.log))
-- ✅ `tests.fail_without_fix`: new tests fail on base source: 3/3 failed -> tests do cover the change ([log](https://github.com/Zawaer/countersign/blob/main/evidence/2283/logs/tests_fail_without_fix.1.log))
-- ✅ `tests.full_suite`: tests/MessagePack.SourceGenerator.Tests: 170 tests, 170 passed, 0 failed (0 not failing on base, 0 also… [full text](https://github.com/Zawaer/countersign/blob/main/evidence/2283/facts.json) ([log](https://github.com/Zawaer/countersign/blob/main/evidence/2283/logs/tests_full_suite.log))
-- ✅ `public_api`: no public API changes: no PublicAPI.Shipped/Unshipped.txt changed, no public/protected declarations added or… [full text](https://github.com/Zawaer/countersign/blob/main/evidence/2283/facts.json)
+- ✅ `build`: 0 errors, 1 unique warnings ([log](https://github.com/toivokallio/countersign/blob/main/evidence/2283/logs/build.log))
+- ✅ `tests.targeted`: 19 passed, 0 failed, 0 skipped (3 new tests in run) ([log](https://github.com/toivokallio/countersign/blob/main/evidence/2283/logs/tests_targeted.1.log))
+- ✅ `tests.fail_without_fix`: new tests fail on base source: 3/3 failed -> tests do cover the change ([log](https://github.com/toivokallio/countersign/blob/main/evidence/2283/logs/tests_fail_without_fix.1.log))
+- ✅ `tests.full_suite`: tests/MessagePack.SourceGenerator.Tests: 170 tests, 170 passed, 0 failed (0 not failing on base, 0 also… [full text](https://github.com/toivokallio/countersign/blob/main/evidence/2283/facts.json) ([log](https://github.com/toivokallio/countersign/blob/main/evidence/2283/logs/tests_full_suite.log))
+- ✅ `public_api`: no public API changes: no PublicAPI.Shipped/Unshipped.txt changed, no public/protected declarations added or… [full text](https://github.com/toivokallio/countersign/blob/main/evidence/2283/facts.json)
 - ✅ `analyzers`: no new warnings
 - ✅ `repro.claude.C1`: reproduced by the pipeline: failed on head (claim: failed), passed on base (claim: passed)
 - ✅ `injection_scan`: no text addressed to automated reviewers in the added lines, commit message or PR text
-- ✅ `deps.delta`: 238 packages on head (238 on base) across 30 projects; 0 added, 0 version changes, 0 removed; 0 new… [full text](https://github.com/Zawaer/countersign/blob/main/evidence/2283/facts.json)
-- ✅ `build.egress`: built on CRACI under a deny-by-default policy: only 13 TLS host patterns on ports 443 (github.com… [full text](https://github.com/Zawaer/countersign/blob/main/evidence/2283/facts.json)
-- ❌ `tests.mutation`: 8 mutants of the changed source lines: 2 killed, 6 survived; 1 of 4 mutated hunks have a killed mutant… [full text](https://github.com/Zawaer/countersign/blob/main/evidence/2283/facts.json) ([log](https://github.com/Zawaer/countersign/blob/main/evidence/2283/logs/mutation/))
-- ✅ `craci.sbom`: CRACI's job SBOM: 0 components (none); 0 NuGet, all in our restore graph (242 NuGet packages). [full text](https://github.com/Zawaer/countersign/blob/main/evidence/2283/facts.json)
-- ✅ `craci.network`: 183 connections to 13 hosts, 0 proxy violations: builds.dotnet.microsoft.com (468.2 MB), api.nuget.org (271.4… [full text](https://github.com/Zawaer/countersign/blob/main/evidence/2283/facts.json)
+- ✅ `deps.delta`: 238 packages on head (238 on base) across 30 projects; 0 added, 0 version changes, 0 removed; 0 new… [full text](https://github.com/toivokallio/countersign/blob/main/evidence/2283/facts.json)
+- ✅ `build.egress`: built on CRACI under a deny-by-default policy: only 13 TLS host patterns on ports 443 (github.com… [full text](https://github.com/toivokallio/countersign/blob/main/evidence/2283/facts.json)
+- ❌ `tests.mutation`: 8 mutants of the changed source lines: 2 killed, 6 survived; 1 of 4 mutated hunks have a killed mutant… [full text](https://github.com/toivokallio/countersign/blob/main/evidence/2283/facts.json) ([log](https://github.com/toivokallio/countersign/blob/main/evidence/2283/logs/mutation/))
+- ✅ `craci.sbom`: CRACI's job SBOM: 0 components (none); 0 NuGet, all in our restore graph (242 NuGet packages). [full text](https://github.com/toivokallio/countersign/blob/main/evidence/2283/facts.json)
+- ✅ `craci.network`: 183 connections to 13 hosts, 0 proxy violations: builds.dotnet.microsoft.com (468.2 MB), api.nuget.org (271.4… [full text](https://github.com/toivokallio/countersign/blob/main/evidence/2283/facts.json)
 
-[facts.json](https://github.com/Zawaer/countersign/blob/main/evidence/2283/facts.json)
+[facts.json](https://github.com/toivokallio/countersign/blob/main/evidence/2283/facts.json)
 
 </details>
 
 <details><summary>❌ <b>tests.mutation</b>: 6 of 8 planted mutants survive</summary>
 
 - 8 mutants of the changed source lines: 2 killed, 6 survived; 1 of 4 mutated hunks have a killed mutant; surviving hunks: TypeCollector.cs:239, TypeCollector.cs:985, TypeCollector.cs:1429-1434; 1 hunks not mutated
-- evidence/scripts/mutation.py + dotnet test (one mutant at a time, the targeted filter) 8.0.402 ([log](https://github.com/Zawaer/countersign/blob/main/evidence/2283/logs/mutation/))
+- evidence/scripts/mutation.py + dotnet test (one mutant at a time, the targeted filter) 8.0.402 ([log](https://github.com/toivokallio/countersign/blob/main/evidence/2283/logs/mutation/))
 
 </details>
 
@@ -157,7 +157,7 @@ All 15 tier drivers and the risk factors are under Full detail.
 
 - Already on base (6): Microsoft.NETCore.Jit 1.0.2 high GHSA-xcvr-qv8h-m7xw, NuGet.Packaging 6.8.0 critical GHSA-68w7-72jg-6qpp, NuGet.Packaging 6.8.0 low GHSA-g4vj-cjjj-v7hg, NuGet.Protocol 6.8.0 low GHSA-g4vj-cjjj-v7hg, System.Formats.Asn1 6.0.0 high GHSA-447r-wph3-92pm, System.Text.Encodings.Web 4.5.0 critical GHSA-ghhp-997w-qr28
 - SBOMs (CycloneDX): `evidence/base/sbom.cdx.json`, `evidence/2283/sbom.cdx.json`
-- `build.egress` **pass**: default deny, presets ['github'], 13 TLS host patterns; run https://github.com/Zawaer/countersign/actions/runs/43559078089; policy sha256 `31fafb855e98`
+- `build.egress` **pass**: default deny, presets ['github'], 13 TLS host patterns; run https://github.com/toivokallio/countersign/actions/runs/43559078089; policy sha256 `31fafb855e98`
 - `craci.network` **pass**: 183 connections to 13 hosts, 0 proxy violations: builds.dotnet.microsoft.com (468.2 MB), api.nuget.org (271.4 MB), github.com (19.3 MB), codeload.github.com (4.2 MB), pkgs.dev.azure.com (0.2 MB), ci.dot.net (44 kB); denied, not counted as the change's: 2904 certificate revocation lookups (CRL/OCSP over plain HTTP: crl3.digicert.com, crl4.digicert.com, ocsp.digicert.com, s.symcb.com, s.symcd.com, ts-crl.ws.symantec.com, ts-ocsp.ws.symantec.com), so package-signature revocation was not checked online; 3 request(s) during toolchain setup, before the change was built (aka.ms); 7 host(s) allowed by a preset or CRACI's own CI-service rule, not a listed TLS host (rules: github-actions-actions.githubusercontent.com, github-actions-cache-results-receiver.actions.githubusercontent.com, recorded-http-api.github.com)
 
 </details>
@@ -169,7 +169,7 @@ All 15 tier drivers and the risk factors are under Full detail.
 
 <details><summary>❓ Not run: 8 checks, 4 standing gaps</summary>
 
-- `tests.execution` (facts.json not_run): SDK 8.0.402 ships Roslyn 4.11 but MessagePack.SourceGenerator references Microsoft.CodeAnalysis 4.12.0, so csc refuses to load the generator (warning CS9057)… [full text](https://github.com/Zawaer/countersign/blob/main/evidence/2283/facts.json)
+- `tests.execution` (facts.json not_run): SDK 8.0.402 ships Roslyn 4.11 but MessagePack.SourceGenerator references Microsoft.CodeAnalysis 4.12.0, so csc refuses to load the generator (warning CS9057)… [full text](https://github.com/toivokallio/countersign/blob/main/evidence/2283/facts.json)
 - `tests.MessagePack.Tests` (facts.json not_run): runtime library src/MessagePack not modified by the change; suite not run
 - `build.net472/netstandard` (facts.json not_run): only the net8.0 slice of src/MessagePack was built (Linux container, Debug)
 - `benchmarks` (facts.json not_run): no runtime serialization hot path touched (generator/analyzer only)
@@ -187,21 +187,21 @@ All 15 tier drivers and the risk factors are under Full detail.
 
 - claude-opus-5-5, Anthropic, prompt review-v1. Citations: 32 verified, 2 rejected. Findings: 3 verified, 0 rejected. 2 refusals.
 - Only Claude raised: [C1](#f-claude-C1), [C2](#f-claude-C2), [C3](#f-claude-C3)
-- [review file](https://github.com/Zawaer/countersign/blob/main/reviews/2283/claude.json)
+- [review file](https://github.com/toivokallio/countersign/blob/main/reviews/2283/claude.json)
 
 </details>
 
 <details><summary>👤 <b>Codex</b> GPT-6: met 5 of 5 · 0 findings</summary>
 
 - GPT-6, OpenAI, prompt review-v1. Citations: 12 verified, 0 rejected. Findings: 0 verified, 0 rejected. 1 refusals.
-- [review file](https://github.com/Zawaer/countersign/blob/main/reviews/2283/codex.json)
+- [review file](https://github.com/toivokallio/countersign/blob/main/reviews/2283/codex.json)
 
 </details>
 
 <details><summary>👤 <b>Nemotron</b> nemotron-3.5-super-vl-120b-a12b: met 5 of 5 · 0 findings</summary>
 
 - nvidia/nemotron-3.5-super-vl-120b-a12b, NVIDIA, prompt review-v1. Citations: 18 verified, 0 rejected. Findings: 0 verified, 0 rejected. 2 refusals.
-- [review file](https://github.com/Zawaer/countersign/blob/main/reviews/2283/nemotron.json)
+- [review file](https://github.com/toivokallio/countersign/blob/main/reviews/2283/nemotron.json)
 
 </details>
 
@@ -209,7 +209,7 @@ All 15 tier drivers and the risk factors are under Full detail.
 
 - [Gemini on N1: Claude's objection is supported](#chain-REQ-2283-N1)
 - [Gemini on Claude C1: backs 1 of 2 of its claims](#f-claude-C1)
-- Advisory: adds reasons, never clears. [rulings file](https://github.com/Zawaer/countersign/blob/main/reviews/2283/adjudication.gemini.json)
+- Advisory: adds reasons, never clears. [rulings file](https://github.com/toivokallio/countersign/blob/main/reviews/2283/adjudication.gemini.json)
 
 </details>
 
@@ -217,15 +217,15 @@ All 15 tier drivers and the risk factors are under Full detail.
 
 <details><summary>❓ Open questions: 3 for a human (+4 out of scope)</summary>
 
-- <a id="refusal-5"></a>**Whether the placeholder requirement set matches the upstream issue #2283 intent** *Who:* area owner or maintainer (raised by Nemotron). The requirement set is marked official: false and derived from the issue; the issue body itself was not provided, so I… [full text](https://github.com/Zawaer/countersign/blob/main/reviews/2283/nemotron.json)
+- <a id="refusal-5"></a>**Whether the placeholder requirement set matches the upstream issue #2283 intent** *Who:* area owner or maintainer (raised by Nemotron). The requirement set is marked official: false and derived from the issue; the issue body itself was not provided, so I… [full text](https://github.com/toivokallio/countersign/blob/main/reviews/2283/nemotron.json)
 - Whether [F2](#chain-REQ-2283-F2), [N1](#chain-REQ-2283-N1) are met. *Who:* Toivo
 
 <a id="refused-peripheral"></a>4 peripheral refusals (out of scope for this change):
 
-- <a id="refusal-1"></a>Whether the resolver generated for a project consuming a closed generic struct from a referenced assembly serializes it… [full text](https://github.com/Zawaer/countersign/blob/main/reviews/2283/claude.json) (who: source-generator area owner (run the execution tests under SDK 9 or a two-project repro))
-- <a id="refusal-2"></a>Whether the documented behaviour change (diagnostics for referenced types are reported only by the defining project) is… [full text](https://github.com/Zawaer/countersign/blob/main/reviews/2283/claude.json) (who: MessagePack-CSharp maintainers / analyzer area owner)
+- <a id="refusal-1"></a>Whether the resolver generated for a project consuming a closed generic struct from a referenced assembly serializes it… [full text](https://github.com/toivokallio/countersign/blob/main/reviews/2283/claude.json) (who: source-generator area owner (run the execution tests under SDK 9 or a two-project repro))
+- <a id="refusal-2"></a>Whether the documented behaviour change (diagnostics for referenced types are reported only by the defining project) is… [full text](https://github.com/toivokallio/countersign/blob/main/reviews/2283/claude.json) (who: MessagePack-CSharp maintainers / analyzer area owner)
 - <a id="refusal-3"></a>Execution-test behavior under a compiler that loads the generator (who: area owner)
-- <a id="refusal-4"></a>End-to-end execution of the generator in consumer projects (tests.execution… [full text](https://github.com/Zawaer/countersign/blob/main/reviews/2283/nemotron.json) (who: area owner or maintainer, with an SDK that ships Roslyn >= 4.12 (e.g. .NET SDK 9.0.1xx))
+- <a id="refusal-4"></a>End-to-end execution of the generator in consumer projects (tests.execution… [full text](https://github.com/toivokallio/countersign/blob/main/reviews/2283/nemotron.json) (who: area owner or maintainer, with an SDK that ships Roslyn >= 4.12 (e.g. .NET SDK 9.0.1xx))
 
 </details>
 

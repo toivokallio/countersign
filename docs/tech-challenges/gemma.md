@@ -30,4 +30,4 @@ Gemini took 16 s and 20 s).
 still runs without one. Using Gemma there takes one registry line, `self_hostable: true`, signed by the owner.
 Countersign does not grant that in code.
 
-Code: github.com/Zawaer/countersign (`countersign/llm.py`, `measurement/selfhost.md`)
+Code: github.com/toivokallio/countersign (`countersign/llm.py`, `measurement/selfhost.md`)

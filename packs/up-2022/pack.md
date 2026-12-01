@@ -77,9 +77,9 @@ All 7 tier drivers and the risk factors are under Full detail.
 
 <details><summary>🐞 3 findings (minor, info, 1 rejected)</summary>
 
-- <a id="f-claude-C2"></a>⚪ **info** New test covers the analyzer path only (Claude C2): The test runs VerifyAnalyzerAsync with no expected diagnostics; the generator's own scan (GeneratorUtilities) shares… [full text](https://github.com/Zawaer/countersign/blob/main/reviews/up-2022/claude.json)
-- <a id="f-nemotron-I1"></a>⚪ **info** TryCreate documentation does not state that abstract types are excluded (Nemotron I1): The XML documentation for FormatterDescriptor.TryCreate (head line 218) describes the return value but does not mention… [full text](https://github.com/Zawaer/countersign/blob/main/reviews/up-2022/nemotron.json)
-- <a id="f-claude-C1"></a>🟡 **minor** **rejected** Abstract type named in [MessagePackFormatter]/[MessagePackKnownFormatter] is now silently ignored (Claude C1): TryCreate is not only used for discovery: it also resolves the type in a member's [MessagePackFormatter(typeof(X))]… [full text](https://github.com/Zawaer/countersign/blob/main/reviews/up-2022/claude.json)
+- <a id="f-claude-C2"></a>⚪ **info** New test covers the analyzer path only (Claude C2): The test runs VerifyAnalyzerAsync with no expected diagnostics; the generator's own scan (GeneratorUtilities) shares… [full text](https://github.com/toivokallio/countersign/blob/main/reviews/up-2022/claude.json)
+- <a id="f-nemotron-I1"></a>⚪ **info** TryCreate documentation does not state that abstract types are excluded (Nemotron I1): The XML documentation for FormatterDescriptor.TryCreate (head line 218) describes the return value but does not mention… [full text](https://github.com/toivokallio/countersign/blob/main/reviews/up-2022/nemotron.json)
+- <a id="f-claude-C1"></a>🟡 **minor** **rejected** Abstract type named in [MessagePackFormatter]/[MessagePackKnownFormatter] is now silently ignored (Claude C1): TryCreate is not only used for discovery: it also resolves the type in a member's [MessagePackFormatter(typeof(X))]… [full text](https://github.com/toivokallio/countersign/blob/main/reviews/up-2022/claude.json)
 
 </details>
 
@@ -89,14 +89,14 @@ All 7 tier drivers and the risk factors are under Full detail.
 
 <details><summary>✅ 6 of 6 checks pass</summary>
 
-- ✅ `build`: 0 errors, 1 unique warnings ([log](https://github.com/Zawaer/countersign/blob/main/evidence/up-2022/logs/build.log))
-- ✅ `tests.targeted`: 26 passed, 0 failed, 0 skipped (1 new tests in run) ([log](https://github.com/Zawaer/countersign/blob/main/evidence/up-2022/logs/tests_targeted.1.log))
-- ✅ `tests.fail_without_fix`: new tests fail on base source: 1/1 failed -> tests do cover the change ([log](https://github.com/Zawaer/countersign/blob/main/evidence/up-2022/logs/tests_fail_without_fix.1.log))
-- ✅ `tests.full_suite`: tests/MessagePack.SourceGenerator.Tests: 150 tests, 150 passed, 0 failed (0 not failing on base, 0 also… [full text](https://github.com/Zawaer/countersign/blob/main/evidence/up-2022/facts.json) ([log](https://github.com/Zawaer/countersign/blob/main/evidence/up-2022/logs/tests_full_suite.log))
-- ✅ `public_api`: no public API changes: no PublicAPI.Shipped/Unshipped.txt changed, no public/protected declarations added or… [full text](https://github.com/Zawaer/countersign/blob/main/evidence/up-2022/facts.json)
+- ✅ `build`: 0 errors, 1 unique warnings ([log](https://github.com/toivokallio/countersign/blob/main/evidence/up-2022/logs/build.log))
+- ✅ `tests.targeted`: 26 passed, 0 failed, 0 skipped (1 new tests in run) ([log](https://github.com/toivokallio/countersign/blob/main/evidence/up-2022/logs/tests_targeted.1.log))
+- ✅ `tests.fail_without_fix`: new tests fail on base source: 1/1 failed -> tests do cover the change ([log](https://github.com/toivokallio/countersign/blob/main/evidence/up-2022/logs/tests_fail_without_fix.1.log))
+- ✅ `tests.full_suite`: tests/MessagePack.SourceGenerator.Tests: 150 tests, 150 passed, 0 failed (0 not failing on base, 0 also… [full text](https://github.com/toivokallio/countersign/blob/main/evidence/up-2022/facts.json) ([log](https://github.com/toivokallio/countersign/blob/main/evidence/up-2022/logs/tests_full_suite.log))
+- ✅ `public_api`: no public API changes: no PublicAPI.Shipped/Unshipped.txt changed, no public/protected declarations added or… [full text](https://github.com/toivokallio/countersign/blob/main/evidence/up-2022/facts.json)
 - ✅ `analyzers`: no new warnings
 
-[facts.json](https://github.com/Zawaer/countersign/blob/main/evidence/up-2022/facts.json)
+[facts.json](https://github.com/toivokallio/countersign/blob/main/evidence/up-2022/facts.json)
 
 </details>
 
@@ -129,14 +129,14 @@ All 7 tier drivers and the risk factors are under Full detail.
 
 - claude-opus-5-5, Anthropic, prompt review-v1. Citations: 14 verified, 3 rejected. Findings: 1 verified, 1 rejected. 2 refusals.
 - Only Claude raised: [C1](#f-claude-C1), [C2](#f-claude-C2)
-- [review file](https://github.com/Zawaer/countersign/blob/main/reviews/up-2022/claude.json)
+- [review file](https://github.com/toivokallio/countersign/blob/main/reviews/up-2022/claude.json)
 
 </details>
 
 <details><summary>👤 <b>Codex</b> GPT-6: met 4 of 4 · 0 findings</summary>
 
 - GPT-6, OpenAI, prompt review-v1. Citations: 8 verified, 0 rejected. Findings: 0 verified, 0 rejected. 0 refusals.
-- [review file](https://github.com/Zawaer/countersign/blob/main/reviews/up-2022/codex.json)
+- [review file](https://github.com/toivokallio/countersign/blob/main/reviews/up-2022/codex.json)
 
 </details>
 
@@ -144,7 +144,7 @@ All 7 tier drivers and the risk factors are under Full detail.
 
 - nvidia/nemotron-3.5-super-vl-120b-a12b, NVIDIA, prompt review-v1. Citations: 16 verified, 1 rejected. Findings: 1 verified, 0 rejected. 2 refusals.
 - Only Nemotron raised: [I1](#f-nemotron-I1)
-- [review file](https://github.com/Zawaer/countersign/blob/main/reviews/up-2022/nemotron.json)
+- [review file](https://github.com/toivokallio/countersign/blob/main/reviews/up-2022/nemotron.json)
 
 </details>
 
@@ -152,7 +152,7 @@ All 7 tier drivers and the risk factors are under Full detail.
 
 <details><summary>❓ Open questions: 1 for a human (+3 out of scope)</summary>
 
-- <a id="refusal-3"></a>**Runtime deserialization security and execution behavior** *Who:* area owner / MessagePack maintainer (raised by Nemotron). The change only touches the source-generator analyzer and its tests; the runtime deserialization code in… [full text](https://github.com/Zawaer/countersign/blob/main/reviews/up-2022/nemotron.json)
+- <a id="refusal-3"></a>**Runtime deserialization security and execution behavior** *Who:* area owner / MessagePack maintainer (raised by Nemotron). The change only touches the source-generator analyzer and its tests; the runtime deserialization code in… [full text](https://github.com/toivokallio/countersign/blob/main/reviews/up-2022/nemotron.json)
 
 <a id="refused-peripheral"></a>3 peripheral refusals (out of scope for this change):
 

@@ -5,9 +5,9 @@ One workflow, [`.github/workflows/countersign.yml`](../.github/workflows/counter
 [below](#reproduced-on-craci-the-four-changes)). Each CRACI job starts with a `cracicorp/setup@v1` step that sets
 its VM size and a **deny-by-default network policy**. CRACI reads that step when it schedules the job. All
 actions are pinned to full commit SHAs (version in a comment). The CRACI GitHub App has access to
-`Zawaer/countersign`; running jobs needs no CRACI token.
+`toivokallio/countersign`; running jobs needs no CRACI token.
 
-Run links below are to runs made during the event in the development repository, which stays private; their outputs are committed under `evidence/` and `reviews/`. The latest run in this repository: [43606322156](https://github.com/Zawaer/countersign/actions/runs/43606322156).
+Run links below are to runs made during the event in the development repository, which stays private; their outputs are committed under `evidence/` and `reviews/`. The latest run in this repository: [43606322156](https://github.com/toivokallio/countersign/actions/runs/43606322156).
 
 ```
 push / pull_request / dispatch ──► pipeline                     (always)
@@ -31,32 +31,32 @@ after 90 days), all set (`gh secret list`). Without `CRACI_API_TOKEN` the `craci
 
 ```bash
 # Nemotron reviews (+ Gemini adjudication of any disputes) for some or all changes
-gh workflow run countersign.yml -R Zawaer/countersign -f job=reviewers -f changes="2234"
-gh workflow run countersign.yml -R Zawaer/countersign -f job=reviewers -f changes="2283 2234 2129 2297"
+gh workflow run countersign.yml -R toivokallio/countersign -f job=reviewers -f changes="2234"
+gh workflow run countersign.yml -R toivokallio/countersign -f job=reviewers -f changes="2283 2234 2129 2297"
 
 # Stage-1 deterministic checks for one change on CRACI
-gh workflow run countersign.yml -R Zawaer/countersign -f job=facts -f change=2234
+gh workflow run countersign.yml -R toivokallio/countersign -f job=facts -f change=2234
 
 # from a branch instead of main
-gh workflow run countersign.yml -R Zawaer/countersign --ref ci-wip -f job=reviewers -f changes="2234"
+gh workflow run countersign.yml -R toivokallio/countersign --ref ci-wip -f job=reviewers -f changes="2234"
 
 # follow it
-gh run list -R Zawaer/countersign -L 5
-gh run watch <run-id> -R Zawaer/countersign
-gh run view <run-id> -R Zawaer/countersign --log-failed
+gh run list -R toivokallio/countersign -L 5
+gh run watch <run-id> -R toivokallio/countersign
+gh run view <run-id> -R toivokallio/countersign --log-failed
 ```
 
 ## Pull the results back
 
 ```bash
-gh run download <run-id> -R Zawaer/countersign -n reviews -D /tmp/cs-reviews
+gh run download <run-id> -R toivokallio/countersign -n reviews -D /tmp/cs-reviews
 cp /tmp/cs-reviews/reviews/<n>/nemotron.{json,md} reviews/<n>/
 cp -r /tmp/cs-reviews/reviews/<n>/raw reviews/<n>/
 # append the run's new rows from /tmp/cs-reviews/measurement/costs.yaml to measurement/costs.yaml
 countersign review 2283 2234 2129 2297 -q && countersign costs
 git add reviews/*/nemotron.* reviews/*/raw packs measurement/costs.yaml docs/COSTS.md
 
-gh run download <run-id> -R Zawaer/countersign -n facts-2234 -D /tmp/cs-facts
+gh run download <run-id> -R toivokallio/countersign -n facts-2234 -D /tmp/cs-facts
 ```
 
 Review files are not committed by CI (the workflow has `contents: read`). A human pulls them in, so whatever
@@ -84,10 +84,10 @@ reproduced; `build.egress` is the one new check, appended to the committed `evid
 
 | Change | CRACI run | `facts` job | Statuses matched | Egress hosts allowed | Blocked (logs) | CRACI trace run | Hosts observed | Violations |
 |---|---|---|---|---|---|---|---|---|
-| 2283 | [43559078089](https://github.com/Zawaer/countersign/actions/runs/43559078089) | 2 min 24 s | 9/9 | 13 TLS patterns, port 443, preset github | 0 (19 logs) | [43580831017](https://github.com/Zawaer/countersign/actions/runs/43580831017) | 6 build + 7 CI service (183 connections) | 0 |
-| 2234 | [43559084959](https://github.com/Zawaer/countersign/actions/runs/43559084959) | 3 min 22 s | 12/12 | 13 TLS patterns, port 443, preset github | 0 (40 logs) | [43580841815](https://github.com/Zawaer/countersign/actions/runs/43580841815) | 6 build + 7 CI service (220 connections) | 0 |
-| 2129 | [43559092226](https://github.com/Zawaer/countersign/actions/runs/43559092226) | 3 min 8 s | 12/12 | 13 TLS patterns, port 443, preset github | 0 (29 logs) | [43580812697](https://github.com/Zawaer/countersign/actions/runs/43580812697) | 6 build + 7 CI service (215 connections) | 0 |
-| 2297 | [43559099382](https://github.com/Zawaer/countersign/actions/runs/43559099382) | 1 min 56 s | 8/8 | 13 TLS patterns, port 443, preset github | 0 (13 logs) | [43580820406](https://github.com/Zawaer/countersign/actions/runs/43580820406) | 6 build + 7 CI service (181 connections) | 0 |
+| 2283 | [43559078089](https://github.com/toivokallio/countersign/actions/runs/43559078089) | 2 min 24 s | 9/9 | 13 TLS patterns, port 443, preset github | 0 (19 logs) | [43580831017](https://github.com/toivokallio/countersign/actions/runs/43580831017) | 6 build + 7 CI service (183 connections) | 0 |
+| 2234 | [43559084959](https://github.com/toivokallio/countersign/actions/runs/43559084959) | 3 min 22 s | 12/12 | 13 TLS patterns, port 443, preset github | 0 (40 logs) | [43580841815](https://github.com/toivokallio/countersign/actions/runs/43580841815) | 6 build + 7 CI service (220 connections) | 0 |
+| 2129 | [43559092226](https://github.com/toivokallio/countersign/actions/runs/43559092226) | 3 min 8 s | 12/12 | 13 TLS patterns, port 443, preset github | 0 (29 logs) | [43580812697](https://github.com/toivokallio/countersign/actions/runs/43580812697) | 6 build + 7 CI service (215 connections) | 0 |
+| 2297 | [43559099382](https://github.com/toivokallio/countersign/actions/runs/43559099382) | 1 min 56 s | 8/8 | 13 TLS patterns, port 443, preset github | 0 (13 logs) | [43580820406](https://github.com/toivokallio/countersign/actions/runs/43580820406) | 6 build + 7 CI service (181 connections) | 0 |
 
 Policy sha256 `31fafb855e98…` for all four. `craci.sbom` and `craci.network` come from a second `facts` dispatch
 on main (f2219f9) whose `craci` job read CRACI's API; they were appended to `evidence/<n>/facts.json` with

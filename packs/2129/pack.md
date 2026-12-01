@@ -43,7 +43,7 @@ All 19 tier drivers and the risk factors are under Full detail.
 
 <details><summary>🐞 <b>Claude C1</b> major: New public API in MessagePack.Annotations is not tracked by any PublicAPI file · Attributes.cs:166</summary>
 
-- The change adds a public GeneratedMessagePackFormatterAttribute (with a public SurrogateType property) to a shipping assembly, plus public… [full text](https://github.com/Zawaer/countersign/blob/main/reviews/2129/claude.json)
+- The change adds a public GeneratedMessagePackFormatterAttribute (with a public SurrogateType property) to a shipping assembly, plus public… [full text](https://github.com/toivokallio/countersign/blob/main/reviews/2129/claude.json)
 - **Fix:** Get maintainer sign-off on the API shape; consider adding PublicAPI tracking to MessagePack.Annotations.
 - Sets ask: 
 - Cited: [`Attributes.cs:166`](#ev-75f4296476)
@@ -54,7 +54,7 @@ All 19 tier drivers and the risk factors are under Full detail.
 
 <details><summary>🐞 <b>Nemotron N2</b> major: Execution tests require SDK 9 / Roslyn 4.12 but the repo pins SDK 8.0.402</summary>
 
-- Building tests/MessagePack.SourceGenerator.ExecutionTests with SDK 8.0.402 fails with CS9057 because the source generator references… [full text](https://github.com/Zawaer/countersign/blob/main/reviews/2129/nemotron.json)
+- Building tests/MessagePack.SourceGenerator.ExecutionTests with SDK 8.0.402 fails with CS9057 because the source generator references… [full text](https://github.com/toivokallio/countersign/blob/main/reviews/2129/nemotron.json)
 - **Fix:** Align global.json/CI to SDK 9 for these projects, or align the generator's Roslyn dependency with the pinned SDK; area owner to decide.
 - Sets ask: 
 
@@ -62,12 +62,12 @@ All 19 tier drivers and the risk factors are under Full detail.
 
 <details><summary>🐞 6 more findings (minor, info, 1 rejected)</summary>
 
-- <a id="f-claude-C3"></a>🟡 **minor** New StyleCop warning SA1203 in the new test file (Claude C3): GeneratedMessagePackFormatterTests declares a const field after an instance field, adding 1 build warning vs base… [full text](https://github.com/Zawaer/countersign/blob/main/reviews/2129/claude.json)
-- <a id="f-claude-C4"></a>⚪ **info** External-type execution tests are excluded from the MapMode execution suite (Claude C4): MapModeExecutionTests now excludes GeneratedFormatterForExternalTypes*.cs, so the new feature is never tested with map… [full text](https://github.com/Zawaer/countersign/blob/main/reviews/2129/claude.json)
-- <a id="f-nemotron-N1"></a>🟡 **minor** New ExternalTypes test project is not added to the solution file (Nemotron N1): The new project tests/MessagePack.SourceGenerator.ExternalTypes/MessagePack.SourceGenerator.ExternalTypes.csproj is not… [full text](https://github.com/Zawaer/countersign/blob/main/reviews/2129/nemotron.json)
-- <a id="f-nemotron-N3"></a>🟡 **minor** New public API added without PublicAPI tracking in MessagePack.Annotations (Nemotron N3): MessagePack.Annotations gains public class GeneratedMessagePackFormatterAttribute with public Type? SurrogateType, and… [full text](https://github.com/Zawaer/countersign/blob/main/reviews/2129/nemotron.json)
-- <a id="f-nemotron-N4"></a>🟡 **minor** New StyleCop SA1203 warning in GeneratedMessagePackFormatterTests.cs (Nemotron N4): A new warning SA1203 (constant fields should appear before non-constant fields) appears versus base, because the const… [full text](https://github.com/Zawaer/countersign/blob/main/reviews/2129/nemotron.json)
-- <a id="f-claude-C2"></a>🟡 **minor** **rejected** New test-support project is not in MessagePack.sln (Claude C2): tests/MessagePack.SourceGenerator.ExternalTypes is only reachable through a ProjectReference from ExecutionTests. [full text](https://github.com/Zawaer/countersign/blob/main/reviews/2129/claude.json)
+- <a id="f-claude-C3"></a>🟡 **minor** New StyleCop warning SA1203 in the new test file (Claude C3): GeneratedMessagePackFormatterTests declares a const field after an instance field, adding 1 build warning vs base… [full text](https://github.com/toivokallio/countersign/blob/main/reviews/2129/claude.json)
+- <a id="f-claude-C4"></a>⚪ **info** External-type execution tests are excluded from the MapMode execution suite (Claude C4): MapModeExecutionTests now excludes GeneratedFormatterForExternalTypes*.cs, so the new feature is never tested with map… [full text](https://github.com/toivokallio/countersign/blob/main/reviews/2129/claude.json)
+- <a id="f-nemotron-N1"></a>🟡 **minor** New ExternalTypes test project is not added to the solution file (Nemotron N1): The new project tests/MessagePack.SourceGenerator.ExternalTypes/MessagePack.SourceGenerator.ExternalTypes.csproj is not… [full text](https://github.com/toivokallio/countersign/blob/main/reviews/2129/nemotron.json)
+- <a id="f-nemotron-N3"></a>🟡 **minor** New public API added without PublicAPI tracking in MessagePack.Annotations (Nemotron N3): MessagePack.Annotations gains public class GeneratedMessagePackFormatterAttribute with public Type? SurrogateType, and… [full text](https://github.com/toivokallio/countersign/blob/main/reviews/2129/nemotron.json)
+- <a id="f-nemotron-N4"></a>🟡 **minor** New StyleCop SA1203 warning in GeneratedMessagePackFormatterTests.cs (Nemotron N4): A new warning SA1203 (constant fields should appear before non-constant fields) appears versus base, because the const… [full text](https://github.com/toivokallio/countersign/blob/main/reviews/2129/nemotron.json)
+- <a id="f-claude-C2"></a>🟡 **minor** **rejected** New test-support project is not in MessagePack.sln (Claude C2): tests/MessagePack.SourceGenerator.ExternalTypes is only reachable through a ProjectReference from ExecutionTests. [full text](https://github.com/toivokallio/countersign/blob/main/reviews/2129/claude.json)
 
 </details>
 
@@ -77,30 +77,30 @@ All 19 tier drivers and the risk factors are under Full detail.
 
 <details><summary>⚠️ 12 of 16 checks pass</summary>
 
-- ✅ `build`: 0 errors, 2 unique warnings ([log](https://github.com/Zawaer/countersign/blob/main/evidence/2129/logs/build.log))
-- ✅ `tests.targeted`: 6 passed, 0 failed, 0 skipped (6 new tests in run) ([log](https://github.com/Zawaer/countersign/blob/main/evidence/2129/logs/tests_targeted.1.log))
-- ✅ `tests.fail_without_fix`: new tests fail on base source: 6/6 failed -> tests do cover the change ([log](https://github.com/Zawaer/countersign/blob/main/evidence/2129/logs/tests_fail_without_fix.1.log))
-- ✅ `tests.full_suite`: tests/MessagePack.SourceGenerator.Tests: 173 tests, 173 passed, 0 failed (0 not failing on base, 0 also… [full text](https://github.com/Zawaer/countersign/blob/main/evidence/2129/facts.json) ([log](https://github.com/Zawaer/countersign/blob/main/evidence/2129/logs/tests_full_suite.log))
-- ❌ `public_api`: public API added: new public class MessagePack.GeneratedMessagePackFormatterAttribute (with public Type?… [full text](https://github.com/Zawaer/countersign/blob/main/evidence/2129/facts.json)
+- ✅ `build`: 0 errors, 2 unique warnings ([log](https://github.com/toivokallio/countersign/blob/main/evidence/2129/logs/build.log))
+- ✅ `tests.targeted`: 6 passed, 0 failed, 0 skipped (6 new tests in run) ([log](https://github.com/toivokallio/countersign/blob/main/evidence/2129/logs/tests_targeted.1.log))
+- ✅ `tests.fail_without_fix`: new tests fail on base source: 6/6 failed -> tests do cover the change ([log](https://github.com/toivokallio/countersign/blob/main/evidence/2129/logs/tests_fail_without_fix.1.log))
+- ✅ `tests.full_suite`: tests/MessagePack.SourceGenerator.Tests: 173 tests, 173 passed, 0 failed (0 not failing on base, 0 also… [full text](https://github.com/toivokallio/countersign/blob/main/evidence/2129/facts.json) ([log](https://github.com/toivokallio/countersign/blob/main/evidence/2129/logs/tests_full_suite.log))
+- ❌ `public_api`: public API added: new public class MessagePack.GeneratedMessagePackFormatterAttribute (with public Type?… [full text](https://github.com/toivokallio/countersign/blob/main/evidence/2129/facts.json)
 - ❌ `analyzers`: 1 new warnings vs base
-- ✅ `tests.targeted.execution`: GeneratedFormatterForExternalTypesTests: 7 passed, 0 failed (7 new test results; runtime: generator runs… [full text](https://github.com/Zawaer/countersign/blob/main/evidence/2129/facts.json) ([log](https://github.com/Zawaer/countersign/blob/main/evidence/2129/logs/execution.ExecutionTests.build.log))
-- ✅ `tests.execution_fail_without_fix`: new runtime tests do not compile with the source reverted (tests/MessagePack.SourceGenerator.ExecutionTests)… [full text](https://github.com/Zawaer/countersign/blob/main/evidence/2129/facts.json) ([log](https://github.com/Zawaer/countersign/blob/main/evidence/2129/logs/execution_fail_without_fix.ExecutionTests.build.log))
-- ✅ `tests.execution_full_suite`: tests/MessagePack.SourceGenerator.ExecutionTests: 21/21 passed (base 14/14), 0 failures not on base… [full text](https://github.com/Zawaer/countersign/blob/main/evidence/2129/facts.json) ([log](https://github.com/Zawaer/countersign/blob/main/evidence/2129/logs/execution.ExecutionTests.full.log))
-- ❌ `solution_membership`: new project tests/MessagePack.SourceGenerator.ExternalTypes/MessagePack.SourceGenerator.ExternalTypes.csproj… [full text](https://github.com/Zawaer/countersign/blob/main/evidence/2129/facts.json)
+- ✅ `tests.targeted.execution`: GeneratedFormatterForExternalTypesTests: 7 passed, 0 failed (7 new test results; runtime: generator runs… [full text](https://github.com/toivokallio/countersign/blob/main/evidence/2129/facts.json) ([log](https://github.com/toivokallio/countersign/blob/main/evidence/2129/logs/execution.ExecutionTests.build.log))
+- ✅ `tests.execution_fail_without_fix`: new runtime tests do not compile with the source reverted (tests/MessagePack.SourceGenerator.ExecutionTests)… [full text](https://github.com/toivokallio/countersign/blob/main/evidence/2129/facts.json) ([log](https://github.com/toivokallio/countersign/blob/main/evidence/2129/logs/execution_fail_without_fix.ExecutionTests.build.log))
+- ✅ `tests.execution_full_suite`: tests/MessagePack.SourceGenerator.ExecutionTests: 21/21 passed (base 14/14), 0 failures not on base… [full text](https://github.com/toivokallio/countersign/blob/main/evidence/2129/facts.json) ([log](https://github.com/toivokallio/countersign/blob/main/evidence/2129/logs/execution.ExecutionTests.full.log))
+- ❌ `solution_membership`: new project tests/MessagePack.SourceGenerator.ExternalTypes/MessagePack.SourceGenerator.ExternalTypes.csproj… [full text](https://github.com/toivokallio/countersign/blob/main/evidence/2129/facts.json)
 - ✅ `injection_scan`: no text addressed to automated reviewers in the added lines, commit message or PR text
-- ✅ `deps.delta`: 238 packages on head (238 on base) across 31 projects; 0 added, 0 version changes, 0 removed; new project(s)… [full text](https://github.com/Zawaer/countersign/blob/main/evidence/2129/facts.json)
-- ✅ `build.egress`: built on CRACI under a deny-by-default policy: only 13 TLS host patterns on ports 443 (github.com… [full text](https://github.com/Zawaer/countersign/blob/main/evidence/2129/facts.json)
-- ❌ `tests.mutation`: 8 mutants of the changed source lines: 6 killed, 1 survived, 1 not judged; 6 of 7 mutated hunks have a killed… [full text](https://github.com/Zawaer/countersign/blob/main/evidence/2129/facts.json) ([log](https://github.com/Zawaer/countersign/blob/main/evidence/2129/logs/mutation/))
-- ✅ `craci.sbom`: CRACI's job SBOM: 0 components (none); 0 NuGet, all in our restore graph (242 NuGet packages). [full text](https://github.com/Zawaer/countersign/blob/main/evidence/2129/facts.json)
-- ✅ `craci.network`: 215 connections to 13 hosts, 0 proxy violations: builds.dotnet.microsoft.com (468.1 MB), api.nuget.org (283.5… [full text](https://github.com/Zawaer/countersign/blob/main/evidence/2129/facts.json)
+- ✅ `deps.delta`: 238 packages on head (238 on base) across 31 projects; 0 added, 0 version changes, 0 removed; new project(s)… [full text](https://github.com/toivokallio/countersign/blob/main/evidence/2129/facts.json)
+- ✅ `build.egress`: built on CRACI under a deny-by-default policy: only 13 TLS host patterns on ports 443 (github.com… [full text](https://github.com/toivokallio/countersign/blob/main/evidence/2129/facts.json)
+- ❌ `tests.mutation`: 8 mutants of the changed source lines: 6 killed, 1 survived, 1 not judged; 6 of 7 mutated hunks have a killed… [full text](https://github.com/toivokallio/countersign/blob/main/evidence/2129/facts.json) ([log](https://github.com/toivokallio/countersign/blob/main/evidence/2129/logs/mutation/))
+- ✅ `craci.sbom`: CRACI's job SBOM: 0 components (none); 0 NuGet, all in our restore graph (242 NuGet packages). [full text](https://github.com/toivokallio/countersign/blob/main/evidence/2129/facts.json)
+- ✅ `craci.network`: 215 connections to 13 hosts, 0 proxy violations: builds.dotnet.microsoft.com (468.1 MB), api.nuget.org (283.5… [full text](https://github.com/toivokallio/countersign/blob/main/evidence/2129/facts.json)
 
-[facts.json](https://github.com/Zawaer/countersign/blob/main/evidence/2129/facts.json)
+[facts.json](https://github.com/toivokallio/countersign/blob/main/evidence/2129/facts.json)
 
 </details>
 
 <details><summary>❌ <b>public_api</b>: it adds public API</summary>
 
-- public API added: new public class MessagePack.GeneratedMessagePackFormatterAttribute (with public Type? SurrogateType) in src/MessagePack.Annotations/Attributes.cs; MessagePack.Annotations has no PublicAPI.*.txt… [full text](https://github.com/Zawaer/countersign/blob/main/evidence/2129/facts.json)
+- public API added: new public class MessagePack.GeneratedMessagePackFormatterAttribute (with public Type? SurrogateType) in src/MessagePack.Annotations/Attributes.cs; MessagePack.Annotations has no PublicAPI.*.txt… [full text](https://github.com/toivokallio/countersign/blob/main/evidence/2129/facts.json)
 - git diff of PublicAPI.*.txt + scan of added public/protected declarations in src/ 
 
 </details>
@@ -122,7 +122,7 @@ All 19 tier drivers and the risk factors are under Full detail.
 <details><summary>❌ <b>tests.mutation</b>: 1 of 8 planted mutants survive</summary>
 
 - 8 mutants of the changed source lines: 6 killed, 1 survived, 1 not judged; 6 of 7 mutated hunks have a killed mutant; surviving hunks: GeneratedFormatterCollector.cs:277-284; 47 hunks not mutated
-- evidence/scripts/mutation.py + dotnet test (one mutant at a time, the targeted filter) 8.0.402 ([log](https://github.com/Zawaer/countersign/blob/main/evidence/2129/logs/mutation/))
+- evidence/scripts/mutation.py + dotnet test (one mutant at a time, the targeted filter) 8.0.402 ([log](https://github.com/toivokallio/countersign/blob/main/evidence/2129/logs/mutation/))
 
 </details>
 
@@ -138,7 +138,7 @@ All 19 tier drivers and the risk factors are under Full detail.
 - New project reference: `tests/MessagePack.SourceGenerator.ExecutionTests/MessagePack.SourceGenerator.ExecutionTests.csproj` -> `tests/MessagePack.SourceGenerator.ExternalTypes/MessagePack.SourceGenerator.ExternalTypes.csproj`
 - Already on base (6): Microsoft.NETCore.Jit 1.0.2 high GHSA-xcvr-qv8h-m7xw, NuGet.Packaging 6.8.0 critical GHSA-68w7-72jg-6qpp, NuGet.Packaging 6.8.0 low GHSA-g4vj-cjjj-v7hg, NuGet.Protocol 6.8.0 low GHSA-g4vj-cjjj-v7hg, System.Formats.Asn1 6.0.0 high GHSA-447r-wph3-92pm, System.Text.Encodings.Web 4.5.0 critical GHSA-ghhp-997w-qr28
 - SBOMs (CycloneDX): `evidence/base/sbom.cdx.json`, `evidence/2129/sbom.cdx.json`
-- `build.egress` **pass**: default deny, presets ['github'], 13 TLS host patterns; run https://github.com/Zawaer/countersign/actions/runs/43559092226; policy sha256 `31fafb855e98`
+- `build.egress` **pass**: default deny, presets ['github'], 13 TLS host patterns; run https://github.com/toivokallio/countersign/actions/runs/43559092226; policy sha256 `31fafb855e98`
 - `craci.network` **pass**: 215 connections to 13 hosts, 0 proxy violations: builds.dotnet.microsoft.com (468.1 MB), api.nuget.org (283.5 MB), github.com (19.3 MB), codeload.github.com (4.2 MB), pkgs.dev.azure.com (0.4 MB), ci.dot.net (44 kB); denied, not counted as the change's: 2928 certificate revocation lookups (CRL/OCSP over plain HTTP: crl3.digicert.com, crl4.digicert.com, ocsp.digicert.com, s.symcb.com, s.symcd.com, ts-crl.ws.symantec.com, ts-ocsp.ws.symantec.com), so package-signature revocation was not checked online; 3 request(s) during toolchain setup, before the change was built (aka.ms); 7 host(s) allowed by a preset or CRACI's own CI-service rule, not a listed TLS host (rules: github-actions-actions.githubusercontent.com, github-actions-cache-results-receiver.actions.githubusercontent.com, recorded-http-api.github.com)
 
 </details>
@@ -167,14 +167,14 @@ All 19 tier drivers and the risk factors are under Full detail.
 
 - claude-opus-5-5, Anthropic, prompt review-v1. Citations: 16 verified, 0 rejected. Findings: 3 verified, 1 rejected. 3 refusals.
 - Only Claude raised: [C2](#f-claude-C2)
-- [review file](https://github.com/Zawaer/countersign/blob/main/reviews/2129/claude.json)
+- [review file](https://github.com/toivokallio/countersign/blob/main/reviews/2129/claude.json)
 
 </details>
 
 <details><summary>👤 <b>Codex</b> GPT-6: met 1 of 1 · 0 findings</summary>
 
 - GPT-6, OpenAI, prompt review-v1. Citations: 3 verified, 0 rejected. Findings: 0 verified, 0 rejected. 1 refusals.
-- [review file](https://github.com/Zawaer/countersign/blob/main/reviews/2129/codex.json)
+- [review file](https://github.com/toivokallio/countersign/blob/main/reviews/2129/codex.json)
 
 </details>
 
@@ -182,7 +182,7 @@ All 19 tier drivers and the risk factors are under Full detail.
 
 - nvidia/nemotron-3.5-super-vl-120b-a12b, NVIDIA, prompt review-v1. Citations: 13 verified, 1 rejected. Findings: 4 verified, 0 rejected. 2 refusals.
 - Only Nemotron raised: [N1](#f-nemotron-N1)
-- [review file](https://github.com/Zawaer/countersign/blob/main/reviews/2129/nemotron.json)
+- [review file](https://github.com/toivokallio/countersign/blob/main/reviews/2129/nemotron.json)
 
 </details>
 
@@ -191,12 +191,12 @@ All 19 tier drivers and the risk factors are under Full detail.
 <details><summary>❓ Open questions: 2 for a human (+4 out of scope)</summary>
 
 - <a id="refusal-3"></a>**Security/trust implications of generating formatters that access members of external types (e.g. non-public members)** *Who:* security champion (raised by Claude). Not examined in this scoped review.
-- <a id="refusal-6"></a>**Security review of serializing externally defined types via generated formatters** *Who:* area owner / security reviewer (raised by Nemotron). No runtime deserialization code was changed by this branch, but the library deserializes untrusted input and this… [full text](https://github.com/Zawaer/countersign/blob/main/reviews/2129/nemotron.json)
+- <a id="refusal-6"></a>**Security review of serializing externally defined types via generated formatters** *Who:* area owner / security reviewer (raised by Nemotron). No runtime deserialization code was changed by this branch, but the library deserializes untrusted input and this… [full text](https://github.com/toivokallio/countersign/blob/main/reviews/2129/nemotron.json)
 
 <a id="refused-peripheral"></a>4 peripheral refusals (out of scope for this change):
 
-- <a id="refusal-1"></a>Correctness of GeneratedFormatterCollector.cs and the MessagePackGenerator.cs pipeline changes beyond what the 7… [full text](https://github.com/Zawaer/countersign/blob/main/reviews/2129/claude.json) (who: source-generator area owner)
-- <a id="refusal-2"></a>Whether the API design (SurrogateType, contractless default for external types) is the right answer to the issue, which… [full text](https://github.com/Zawaer/countersign/blob/main/reviews/2129/claude.json) (who: MessagePack-CSharp maintainers)
+- <a id="refusal-1"></a>Correctness of GeneratedFormatterCollector.cs and the MessagePackGenerator.cs pipeline changes beyond what the 7… [full text](https://github.com/toivokallio/countersign/blob/main/reviews/2129/claude.json) (who: source-generator area owner)
+- <a id="refusal-2"></a>Whether the API design (SurrogateType, contractless default for external types) is the right answer to the issue, which… [full text](https://github.com/toivokallio/countersign/blob/main/reviews/2129/claude.json) (who: MessagePack-CSharp maintainers)
 - <a id="refusal-4"></a>Full acceptance and compatibility review of the external formatter feature (who: area owner)
 - <a id="refusal-5"></a>Generated output of FormatterTemplate.cs and StringKeyFormatterTemplate.cs (who: area owner (or re-run this review with the generated file contents))
 

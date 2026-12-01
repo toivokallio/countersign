@@ -26,7 +26,7 @@ All 5 tier drivers and the risk factors are under Full detail.
 
 <details><summary>✅ <b>F1</b> Proven: all 3 reviewers say met, checks pass · CSharpSourceGeneratorVerifier`1+Test.cs:46</summary>
 
-> By default, the source generator tests must compile the test input and the generated code at C# 7.3, the language version a netstandard2.0 project uses by default (issue #1925), so generated code that needs a newer… [full text](https://github.com/Zawaer/countersign/blob/main/requirements/up-1934.yaml)
+> By default, the source generator tests must compile the test input and the generated code at C# 7.3, the language version a netstandard2.0 project uses by default (issue #1925), so generated code that needs a newer… [full text](https://github.com/toivokallio/countersign/blob/main/requirements/up-1934.yaml)
 
 - **Claude** met (4 of 7 cited verified), **Codex** met (3 of 3 cited verified), **Nemotron** met (6 of 7 cited verified)
 - Checks: `build` pass, `tests.targeted` pass
@@ -62,9 +62,9 @@ All 5 tier drivers and the risk factors are under Full detail.
 
 <details><summary>🐞 3 findings (info)</summary>
 
-- <a id="f-claude-C1"></a>⚪ **info** Two generic-constraint tests pin C# 9 although their input uses C# 8 features (Claude C1): Generics_Constraints_NullableReferenceType and Generics_Constraints_ReferenceType_Nullable use #nullable enable /… [full text](https://github.com/Zawaer/countersign/blob/main/reviews/up-1934/claude.json)
-- <a id="f-claude-C2"></a>⚪ **info** CSharpSourceGeneratorCodeFixVerifier default changed but the verifier is unused (Claude C2): No test class aliases CSharpSourceGeneratorCodeFixVerifier (I checked every VerifyCS alias at head), so this one-line… [full text](https://github.com/Zawaer/countersign/blob/main/reviews/up-1934/claude.json)
-- <a id="f-nemotron-F1"></a>⚪ **info** Test name does not match its source (Nemotron F1): CustomStringKeyFormatterTests.RecordWithWithInitOnlyProps is named for init-only properties (a C# 9 feature) but its… [full text](https://github.com/Zawaer/countersign/blob/main/reviews/up-1934/nemotron.json)
+- <a id="f-claude-C1"></a>⚪ **info** Two generic-constraint tests pin C# 9 although their input uses C# 8 features (Claude C1): Generics_Constraints_NullableReferenceType and Generics_Constraints_ReferenceType_Nullable use #nullable enable /… [full text](https://github.com/toivokallio/countersign/blob/main/reviews/up-1934/claude.json)
+- <a id="f-claude-C2"></a>⚪ **info** CSharpSourceGeneratorCodeFixVerifier default changed but the verifier is unused (Claude C2): No test class aliases CSharpSourceGeneratorCodeFixVerifier (I checked every VerifyCS alias at head), so this one-line… [full text](https://github.com/toivokallio/countersign/blob/main/reviews/up-1934/claude.json)
+- <a id="f-nemotron-F1"></a>⚪ **info** Test name does not match its source (Nemotron F1): CustomStringKeyFormatterTests.RecordWithWithInitOnlyProps is named for init-only properties (a C# 9 feature) but its… [full text](https://github.com/toivokallio/countersign/blob/main/reviews/up-1934/nemotron.json)
 
 </details>
 
@@ -74,15 +74,15 @@ All 5 tier drivers and the risk factors are under Full detail.
 
 <details><summary>✅ 6 of 6 checks pass</summary>
 
-- ✅ `build`: 0 errors, 1 unique warnings ([log](https://github.com/Zawaer/countersign/blob/main/evidence/up-1934/logs/build.log))
-- ✅ `tests.targeted`: 59 passed, 0 failed, 0 skipped (0 new tests in run) ([log](https://github.com/Zawaer/countersign/blob/main/evidence/up-1934/logs/tests_targeted.1.log))
-- ❓ `tests.fail_without_fix`: not run: test-only change: no file under src/ changed, so there is no source to revert (see… [full text](https://github.com/Zawaer/countersign/blob/main/evidence/up-1934/facts.json)
-- ✅ `tests.full_suite`: tests/MessagePack.SourceGenerator.Tests: 123 tests, 123 passed, 0 failed (0 not failing on base, 0 also… [full text](https://github.com/Zawaer/countersign/blob/main/evidence/up-1934/facts.json) ([log](https://github.com/Zawaer/countersign/blob/main/evidence/up-1934/logs/tests_full_suite.log))
-- ✅ `public_api`: no public API changes: no PublicAPI.Shipped/Unshipped.txt changed, no public/protected declarations added or… [full text](https://github.com/Zawaer/countersign/blob/main/evidence/up-1934/facts.json)
+- ✅ `build`: 0 errors, 1 unique warnings ([log](https://github.com/toivokallio/countersign/blob/main/evidence/up-1934/logs/build.log))
+- ✅ `tests.targeted`: 59 passed, 0 failed, 0 skipped (0 new tests in run) ([log](https://github.com/toivokallio/countersign/blob/main/evidence/up-1934/logs/tests_targeted.1.log))
+- ❓ `tests.fail_without_fix`: not run: test-only change: no file under src/ changed, so there is no source to revert (see… [full text](https://github.com/toivokallio/countersign/blob/main/evidence/up-1934/facts.json)
+- ✅ `tests.full_suite`: tests/MessagePack.SourceGenerator.Tests: 123 tests, 123 passed, 0 failed (0 not failing on base, 0 also… [full text](https://github.com/toivokallio/countersign/blob/main/evidence/up-1934/facts.json) ([log](https://github.com/toivokallio/countersign/blob/main/evidence/up-1934/logs/tests_full_suite.log))
+- ✅ `public_api`: no public API changes: no PublicAPI.Shipped/Unshipped.txt changed, no public/protected declarations added or… [full text](https://github.com/toivokallio/countersign/blob/main/evidence/up-1934/facts.json)
 - ✅ `analyzers`: no new warnings
-- ✅ `tests.detects_original_regression`: with this PR's test changes, 61 tests fail on the pre-#1926 generator that pass with the old test files ->… [full text](https://github.com/Zawaer/countersign/blob/main/evidence/up-1934/facts.json) ([log](https://github.com/Zawaer/countersign/blob/main/evidence/up-1934/logs/detects_original_regression.newtests.log))
+- ✅ `tests.detects_original_regression`: with this PR's test changes, 61 tests fail on the pre-#1926 generator that pass with the old test files ->… [full text](https://github.com/toivokallio/countersign/blob/main/evidence/up-1934/facts.json) ([log](https://github.com/toivokallio/countersign/blob/main/evidence/up-1934/logs/detects_original_regression.newtests.log))
 
-[facts.json](https://github.com/Zawaer/countersign/blob/main/evidence/up-1934/facts.json)
+[facts.json](https://github.com/toivokallio/countersign/blob/main/evidence/up-1934/facts.json)
 
 </details>
 
@@ -101,7 +101,7 @@ All 5 tier drivers and the risk factors are under Full detail.
 - `tests.execution` (facts.json not_run): ExecutionTests/MapModeExecutionTests not run for this control (generator output is covered by the snapshot tests in the full suite)
 - `build.net472/netstandard` (facts.json not_run): only the net8.0 slice of src/MessagePack was built (Linux container, Debug)
 - `benchmarks` (facts.json not_run): no runtime serialization hot path touched
-- `tests.fail_without_fix` (check did not pass or fail): skipped: not run: test-only change: no file under src/ changed, so there is no source to revert (see tests.detects_original_regression for what the new test… [full text](https://github.com/Zawaer/countersign/blob/main/evidence/up-1934/facts.json)
+- `tests.fail_without_fix` (check did not pass or fail): skipped: not run: test-only change: no file under src/ changed, so there is no source to revert (see tests.detects_original_regression for what the new test… [full text](https://github.com/toivokallio/countersign/blob/main/evidence/up-1934/facts.json)
 - `other-targets` (mandate known gap): Tests run on net8.0 only; .NET Framework, Unity and NativeAOT targets are not exercised
 - `runtime-perf` (mandate known gap): No benchmarks unless a perf-sensitive path is touched; allocation and throughput regressions can slip through
 - `semantic-intent` (mandate known gap): Correctness beyond what tests and cited evidence show is not established by the AI
@@ -116,14 +116,14 @@ All 5 tier drivers and the risk factors are under Full detail.
 
 - claude-opus-5-5, Anthropic, prompt review-v1. Citations: 20 verified, 0 rejected. Findings: 2 verified, 0 rejected. 2 refusals.
 - Only Claude raised: [C1](#f-claude-C1), [C2](#f-claude-C2)
-- [review file](https://github.com/Zawaer/countersign/blob/main/reviews/up-1934/claude.json)
+- [review file](https://github.com/toivokallio/countersign/blob/main/reviews/up-1934/claude.json)
 
 </details>
 
 <details><summary>👤 <b>Codex</b> GPT-6: met 3 of 3 · 0 findings</summary>
 
 - GPT-6, OpenAI, prompt review-v1. Citations: 8 verified, 0 rejected. Findings: 0 verified, 0 rejected. 0 refusals.
-- [review file](https://github.com/Zawaer/countersign/blob/main/reviews/up-1934/codex.json)
+- [review file](https://github.com/toivokallio/countersign/blob/main/reviews/up-1934/codex.json)
 
 </details>
 
@@ -131,7 +131,7 @@ All 5 tier drivers and the risk factors are under Full detail.
 
 - nvidia/nemotron-3.5-super-vl-120b-a12b, NVIDIA, prompt review-v1. Citations: 25 verified, 0 rejected. Findings: 1 verified, 0 rejected. 1 refusals.
 - Only Nemotron raised: [F1](#f-nemotron-F1)
-- [review file](https://github.com/Zawaer/countersign/blob/main/reviews/up-1934/nemotron.json)
+- [review file](https://github.com/toivokallio/countersign/blob/main/reviews/up-1934/nemotron.json)
 
 </details>
 
@@ -139,12 +139,12 @@ All 5 tier drivers and the risk factors are under Full detail.
 
 <details><summary>❓ Open questions: 1 for a human (+2 out of scope)</summary>
 
-- <a id="refusal-3"></a>**Build and test behavior on non-Linux environments or other target frameworks (net472, netstandard2.0 slices of…** *Who:* CI or area owner (raised by Nemotron). Only the net8.0 Debug configuration on Linux was built and tested; this test-only change modifies no src/ code, so… [full text](https://github.com/Zawaer/countersign/blob/main/reviews/up-1934/nemotron.json)
+- <a id="refusal-3"></a>**Build and test behavior on non-Linux environments or other target frameworks (net472, netstandard2.0 slices of…** *Who:* CI or area owner (raised by Nemotron). Only the net8.0 Debug configuration on Linux was built and tested; this test-only change modifies no src/ code, so… [full text](https://github.com/toivokallio/countersign/blob/main/reviews/up-1934/nemotron.json)
 
 <a id="refused-peripheral"></a>2 peripheral refusals (out of scope for this change):
 
 - <a id="refusal-1"></a>That C# 7.3 is the default language version of every netstandard2.0 consumer (e.g. Unity, older SDKs) (who: area owner)
-- <a id="refusal-2"></a>facts.json count mismatch in tests.detects_original_regression (summary says 61 newly failing and 63/123 failed with… [full text](https://github.com/Zawaer/countersign/blob/main/reviews/up-1934/claude.json) (who: countersign evidence maintainer)
+- <a id="refusal-2"></a>facts.json count mismatch in tests.detects_original_regression (summary says 61 newly failing and 63/123 failed with… [full text](https://github.com/toivokallio/countersign/blob/main/reviews/up-1934/claude.json) (who: countersign evidence maintainer)
 
 </details>
 

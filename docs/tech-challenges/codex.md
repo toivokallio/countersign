@@ -33,6 +33,6 @@ our script committed; CODEX_LOG corrects the two mislabelled commits.
 
 **Tokens.** About <!--n:codex_tokens_k-->1,076<!--/n-->k over the <!--n:codex_runs-->5<!--/n--> read-only runs (`measurement/costs.yaml`).
 
-Code: github.com/Zawaer/countersign (`reviews/*/codex.json`, `docs/security/`)
+Code: github.com/toivokallio/countersign (`reviews/*/codex.json`, `docs/security/`)
 
 <sub>2,369 characters</sub>

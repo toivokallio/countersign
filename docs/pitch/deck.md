@@ -7,7 +7,7 @@ One idea per slide: one scene, a few labels. The slides follow the demo video's 
 ## 1. Title
 
 - **Message:** Countersign. AI reviews agent-written code under a signed mandate. It clears what it can prove, refuses what it can't, and a named human countersigns the rest.
-- **Visual:** the Countersign mark and name, the punchline, the demo (countersign.toivo.dev) and the code (github.com/Zawaer/countersign); small line: "Junction 2026 · Tieto: Earned Trust in AI Code".
+- **Visual:** the Countersign mark and name, the punchline, the demo (countersign.toivo.dev) and the code (github.com/toivokallio/countersign); small line: "Junction 2026 · Tieto: Earned Trust in AI Code".
 - **Speaker note:** We are not proposing a better AI reviewer. We are proposing a way to delegate review authority to AI that a named person can still sign for.
 
 ## 2. Green CI, wrong bug
@@ -79,5 +79,5 @@ One idea per slide: one scene, a few labels. The slides follow the demo video's 
 ## 13. Try it
 
 - **Message:** Try it on one repo: one area, one owner, one signed mandate.
-- **Visual:** the mark; the demo (countersign.toivo.dev) and the code (github.com/Zawaer/countersign) in large type; under them, Run `scripts/demo.sh` · Team Toivo · Rene.
+- **Visual:** the mark; the demo (countersign.toivo.dev) and the code (github.com/toivokallio/countersign) in large type; under them, Run `scripts/demo.sh` · Team Toivo · Rene.
 - **Speaker note:** Our ask: pick one repo and one area, sign a mandate that starts every area at ask, and let the AI earn clearance from there. The demo runs offline in seconds from a fresh clone. Close on the punchline: it clears what it can prove, refuses what it can't, and a named human countersigns the rest.

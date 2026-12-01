@@ -12,7 +12,7 @@ Paste the text between the two rules into the platform, without the `<!--n:...--
 
 **Tech challenges:** Codex, Gemini, CRACI, Nemotron
 
-**Repo:** https://github.com/Zawaer/countersign (demo: site/index.html)
+**Repo:** https://github.com/toivokallio/countersign (demo: site/index.html)
 
 **The problem.** Agents write more code than people can read line by line, yet a named person still answers for every merge. "The AI said it was fine" is not something they can sign.
 

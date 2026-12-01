@@ -33,5 +33,5 @@ endpoints), 0 violations. craci.sbom: pass, 0 components.
 SBOM covers packages and CRACI the connections. A CRACI job cannot call api.craci.com, so the `craci` job runs
 GitHub-hosted.
 
-Runs: github.com/Zawaer/countersign/actions/runs/<run>; details in `evidence/<n>/ci/compare.md`
-Code: github.com/Zawaer/countersign (`countersign/sbom.py`, `countersign/craci.py`)
+Runs: github.com/toivokallio/countersign/actions/runs/<run>; details in `evidence/<n>/ci/compare.md`
+Code: github.com/toivokallio/countersign (`countersign/sbom.py`, `countersign/craci.py`)

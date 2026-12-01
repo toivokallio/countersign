@@ -30,4 +30,4 @@ its API usage.
 **Confidential code.** Gemini is hosted, so a repo marked confidential cannot send it code. Gemma on our own GPU
 is the path there; adopting it is a signed mandate change ([gemma.md](gemma.md)).
 
-Code: github.com/Zawaer/countersign (`countersign/decide.py`, `prompts/adjudicate-v1.md`)
+Code: github.com/toivokallio/countersign (`countersign/decide.py`, `prompts/adjudicate-v1.md`)

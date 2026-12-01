@@ -32,6 +32,6 @@ one variant a root-cause fix although the bug does not occur on that base.
 
 **Cost.** <!--n:nemotron_call_min_k-->38<!--/n--> to <!--n:nemotron_call_max_k-->71<!--/n-->k tokens per review call; $0 on NVIDIA's free tier, logged in `measurement/costs.yaml`.
 
-Code: github.com/Zawaer/countersign (`countersign/llm.py`, `reviews/*/nemotron.json`)
+Code: github.com/toivokallio/countersign (`countersign/llm.py`, `reviews/*/nemotron.json`)
 
 <sub>2,363 characters</sub>
